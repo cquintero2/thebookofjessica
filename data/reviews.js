@@ -7,7 +7,7 @@ window.REVIEWS = [
   "book_number": 79,
   "excerpt": "This collection of her best poetry work got five stars from me. I can say nothing other than this-- Do not go your entire life without reading the beauty of a Mary Oliver poem",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/10326261-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -39,7 +39,7 @@ window.REVIEWS = [
   "book_number": 77,
   "excerpt": "you know me, you know I love a good thriller. My first book by this author, this one was entertaining and I enjoyed the pace the storyline was told in.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/14840885-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -55,7 +55,7 @@ window.REVIEWS = [
   "book_number": 76,
   "excerpt": "This 82 page book transports us with her words to a beautiful depiction of a wide range of topics such as nature, her dog Percy, and religion.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/12757116-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -71,7 +71,7 @@ window.REVIEWS = [
   "book_number": 75,
   "excerpt": "I've made it a point this year, and moving forward, to read all types of books, including children's books, young adult, adult, to further expand my reading pallet.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/8171135-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -103,7 +103,7 @@ window.REVIEWS = [
   "book_number": 73,
   "excerpt": "This book was compulsively readable and I enjoyed its twists and turns.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/11408147-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -263,7 +263,7 @@ window.REVIEWS = [
   "book_number": 63,
   "excerpt": "A short, enjoyable treat following Emma's adventures in St. Crispian's — she'll definitely read the other volumes.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/14825246-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -359,7 +359,7 @@ window.REVIEWS = [
   "book_number": 57,
   "excerpt": "I realize the irony of writing a review and rating a book in which the author writes essays, reviews, and rates various aspects of life.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/11426520-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -551,7 +551,7 @@ window.REVIEWS = [
   "book_number": 45,
   "excerpt": "cute, short picture book is filled with a wonderful story about day dreaming and the power of Imagination. Loved it so much! Swipe right to see my favorite illustration from the book.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/7414635-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -567,7 +567,7 @@ window.REVIEWS = [
   "book_number": 44,
   "excerpt": "The unique story and beautiful illustrations made me so glad to have found this book (and two others by her) while shopping today. Loved, loved, loved her book!",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/7397294-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -679,7 +679,7 @@ window.REVIEWS = [
   "book_number": 37,
   "excerpt": "Finished it but felt like it could have been way better considering its so well reviewed.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/15236187-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1003,7 +1003,7 @@ window.REVIEWS = [
   "book_number": 17,
   "excerpt": "collection of essays forms Nora's book, which is a candid and sometimes hilarious (if you pick up on her satire) look at what it's like getting older as a woman and dealing with the tribulations of maintenance, menopause,…",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/541447-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1115,7 +1115,7 @@ window.REVIEWS = [
   "book_number": 10,
   "excerpt": "The prose was profound, touching, and beautiful at the same time.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/15165045-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1131,7 +1131,7 @@ window.REVIEWS = [
   "book_number": 9,
   "excerpt": "A gratitude-themed collection of poems, prayers, and praise songs, illustrated with cut-paper art.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/9491930-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1279,7 +1279,7 @@ window.REVIEWS = [
   "book_number": 40,
   "excerpt": "This is the story of Quinn Alexander, who has committed a crime. Moving on to Christmas reads!",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/15769132-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1311,7 +1311,7 @@ window.REVIEWS = [
   "book_number": 38,
   "excerpt": "While it did have some good recipes I'd like to try, some suggestions were a little ridiculous--for instance, who has lamb laying around?",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/5723258-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1343,7 +1343,7 @@ window.REVIEWS = [
   "book_number": 36,
   "excerpt": "Short, quick read filled with lines that read much like a journal entry of some dude trying to figure out life, much like we all are.",
   "tags": [],
-  "cover": null,
+  "cover": "https://archive.org/services/img/bwb_Y0-BWC-924",
   "sources": [
    {
     "platform": "instagram",
@@ -1411,7 +1411,7 @@ window.REVIEWS = [
   "book_number": 32,
   "excerpt": "This book was enjoyable simply because it was satire. It was ridiculous and over the top. She even made fun of herself at one point.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/15212419-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1751,7 +1751,7 @@ window.REVIEWS = [
   "book_number": 11,
   "excerpt": "This beautifully translated story is meditative, bleak, and philosophical. It is, however, well-loved by the people who have read it--and if you haven't, I invite you to add this book to your \"Read\" collection.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/isbn/1945492627-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -1831,7 +1831,7 @@ window.REVIEWS = [
   "book_number": null,
   "excerpt": "Short and sweet haikus by comedians about burnout, self-care, and humor in the mundane. Haiku lovers will love it.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/11277215-M.jpg",
   "sources": [
    {
     "platform": "instagram",
@@ -2007,7 +2007,7 @@ window.REVIEWS = [
   "book_number": null,
   "excerpt": "Highly recommended for anyone embracing creativity: we are all creative and need no one's permission.",
   "tags": [],
-  "cover": null,
+  "cover": "https://covers.openlibrary.org/b/id/7434843-M.jpg",
   "sources": [
    {
     "platform": "instagram",

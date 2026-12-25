@@ -90,13 +90,58 @@
     a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));
     a.download=name; document.body.appendChild(a); a.click(); a.remove();
   }
+  function normTxt(s){return (s||"").toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();}
+  function imageOk(url){
+    return new Promise(function(res){
+      var img=new Image();
+      img.onload=function(){res(img.naturalWidth>10);};
+      img.onerror=function(){res(false);};
+      img.src=url;
+    });
+  }
   async function findCover(title,author){
+    var shortTitle=title.split(":")[0].trim();
+    var surname=normTxt((author||"").replace(/\(.*?\)/g,"")).split(" ").pop();
+    function matches(docTitle,docAuthors){
+      var t=normTxt(docTitle), q=normTxt(shortTitle);
+      var titleOk=(t===q||t.indexOf(q)===0||q.indexOf(t)===0);
+      var authorOk=!surname||(docAuthors||[]).some(function(a){return normTxt(a).split(" ").indexOf(surname)>=0;});
+      return titleOk&&authorOk;
+    }
+    // 1) Open Library search (verified title + author match)
     try{
-      var q=encodeURIComponent(title+" "+(author||""));
-      var r=await fetch("https://openlibrary.org/search.json?q="+q+"&limit=1&fields=cover_i");
+      var q=encodeURIComponent(shortTitle+" "+(author||""));
+      var r=await fetch("https://openlibrary.org/search.json?q="+q+"&limit=10&fields=title,author_name,cover_i,isbn");
       var j=await r.json();
-      if(j.docs&&j.docs[0]&&j.docs[0].cover_i)
-        return "https://covers.openlibrary.org/b/id/"+j.docs[0].cover_i+"-L.jpg";
+      var docs=(j.docs||[]).filter(function(d){return matches(d.title,d.author_name);});
+      for(var i=0;i<docs.length;i++){
+        if(docs[i].cover_i){
+          var u="https://covers.openlibrary.org/b/id/"+docs[i].cover_i+"-L.jpg";
+          if(await imageOk(u+"?default=false")) return u;
+        }
+      }
+      // 2) Open Library ISBN cover endpoint
+      for(var k=0;k<docs.length;k++){
+        var isbns=docs[k].isbn||[];
+        for(var m=0;m<Math.min(isbns.length,5);m++){
+          var iu="https://covers.openlibrary.org/b/isbn/"+isbns[m]+"-L.jpg";
+          if(await imageOk(iu+"?default=false")) return iu;
+        }
+      }
+    }catch(e){}
+    // 3) Internet Archive fallback
+    try{
+      var iaq=encodeURIComponent('title:("'+shortTitle+'")'+(surname?' AND creator:('+surname+')':''));
+      var ir=await fetch("https://archive.org/advancedsearch.php?q="+iaq+"&fl[]=identifier&fl[]=title&fl[]=creator&rows=10&output=json");
+      var ij=await ir.json();
+      var idocs=(ij.response&&ij.response.docs)||[];
+      for(var n=0;n<idocs.length;n++){
+        var creators=Array.isArray(idocs[n].creator)?idocs[n].creator:[idocs[n].creator];
+        if(matches(idocs[n].title,creators)){
+          var au="https://archive.org/services/img/"+idocs[n].identifier;
+          if(await imageOk(au)) return au;
+        }
+      }
     }catch(e){}
     return null;
   }
