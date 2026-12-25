@@ -215,3 +215,11 @@ footer.site .small{font-size:.88rem;color:#a794c4;max-width:520px}
   nav.main a{padding:12px 14px;font-size:1rem;border-radius:12px}
   nav.main a.cta{text-align:center;margin-top:4px}
 }
+
+/* Surprise-me modal: excerpt spans full width under cover+title */
+.modal-excerpt{color:#4c3f5e;font-size:1.05rem;line-height:1.65;margin:18px 0 0}
+@media(max-width:560px){
+  .modal{padding:28px 22px 24px}
+  .modal .feature-cover{flex-basis:104px}
+  .modal h2{font-size:1.45rem}
+}

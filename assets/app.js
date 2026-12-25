@@ -252,8 +252,8 @@
       '<div class="feature-body"><h2 id="modal-title">' + esc(r.title) + "</h2>" +
       (r.author ? '<p class="author">by ' + esc(r.author) + "</p>" : "") +
       starsHTML(r.rating) +
-      (r.excerpt ? '<p class="excerpt">“' + esc(r.excerpt) + '”</p>' : "") +
       "</div></div>" +
+      (r.excerpt ? '<p class="excerpt modal-excerpt">“' + esc(r.excerpt) + '”</p>' : "") +
       '<p class="surprise-again"><button class="btn plum" id="surprise-again" type="button">✦ Another one</button></p>'
     );
     var again = document.getElementById("surprise-again");
