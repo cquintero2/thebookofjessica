@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- TODO at launch: remove the noindex line below so search engines can find the site -->
+<meta name="robots" content="noindex">
+<meta name="description" content="The Book of Jessica — a decade of honest book reviews by Jessica M. Cavazos, reader, reviewer, and author-in-the-making.">
+<title>Home · The Book of Jessica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+</head>
+<body data-page="home">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
+    <nav class="main">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="reviews.html" data-nav="reviews">Reviews</a>
+      <a href="reviews.html?rating=5" data-nav="favorites">Five-Star Shelf</a>
+      <a href="about.html" data-nav="about">About Me</a>
+      <a href="contact.html" data-nav="contact" class="cta">Review Requests</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="stars"></div><div class="moon"></div>
+  <div class="wrap">
+    <p class="eyebrow">Reader · Reviewer · Author-in-the-making</p>
+    <h1>Every book leaves<br>a little <em>stardust.</em></h1>
+    <p class="lede">I'm Jessica — for over ten years I've been reading, reviewing, and keeping count, one honest review at a time. This is my shelf, my notebook, and my love letter to stories.</p>
+    <div class="actions">
+      <a class="btn gold" href="reviews.html">Browse the reviews</a>
+      <a class="btn ghost" href="contact.html">Authors: request a review</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="num" id="stat-reviews">—</div><div class="lbl">reviews gathered</div></div>
+    <div class="stat"><div class="num" id="stat-years">—</div><div class="lbl">years of reading</div></div>
+    <div class="stat"><div class="num" id="stat-year-count">—</div><div class="lbl" id="stat-year-label">books reviewed this year</div></div>
+    <div class="stat"><div class="num" id="stat-five">—</div><div class="lbl">five-star favorites</div></div>
+  </div>
+
+  <section class="block">
+    <h2>Latest from the shelf</h2>
+    <div class="rule"></div>
+    <p class="sub">The most recent books to cross my nightstand — rated honestly, loved loudly when they earn it.</p>
+    <div class="grid" id="latest-grid"></div>
+    <p style="margin-top:26px"><a class="btn plum" href="reviews.html">See all reviews →</a></p>
+  </section>
+
+  <section class="block">
+    <h2>The five-star shelf ✦</h2>
+    <div class="rule"></div>
+    <p class="sub">The rare ones. The books I'd press into a stranger's hands and say: <em>trust me.</em></p>
+    <div class="grid" id="favorites-grid"></div>
+    <p style="margin-top:26px"><a class="btn plum" href="reviews.html?rating=5">All five-star reads →</a></p>
+  </section>
+
+  <section class="block">
+    <h2>A decade, counted in books</h2>
+    <div class="rule"></div>
+    <p class="sub">Reviews gathered by year. Some years I read like the wind; some years life read me. Either way, the count kept going.</p>
+    <div class="yearbars" id="year-bars"></div>
+  </section>
+
+  <div class="band">
+    <h2>Writing a book? I'd love to read it. ☾</h2>
+    <p>I review advance reader copies and finished books with the same honesty I've brought to every review here — and I share them with a community that actually buys books.</p>
+    <a class="btn gold" href="contact.html">Send a review request</a>
+  </div>
+</div>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
+      <p class="small">Honest reviews from a lifelong reader — gathered from over a decade of posts, one book at a time. Find your voice, and when you do, fill the damn silence.</p>
+      <p class="small"><a href="https://www.goodreads.com/user/show/4222022-jessica-m-cavazos" target="_blank" rel="noopener">Goodreads</a> · <a href="https://www.facebook.com/thebookofjessica" target="_blank" rel="noopener">Facebook</a> · <a href="contact.html">Request a review</a></p>
+    </div>
+    <div class="motifs" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="13" ry="17"/><ellipse cx="24" cy="31" rx="7.5" ry="11"/><circle cx="19.5" cy="17" r="1.4"/><circle cx="28.5" cy="17" r="1.4"/><path d="M21 21h6l-3 3.5z"/><path d="M11 26c-4 2-5 6-4 9M37 26c4 2 5 6 4 9"/></svg>
+      <svg viewBox="0 0 48 48"><path d="M8 34a16 12 0 0 1 32 0z"/><path d="M16 34a8 7 0 0 1 16 0M24 22v12"/><circle cx="43" cy="30" r="3.4"/><path d="M13 38l-3 4M33 38l3 4"/></svg>
+      <svg viewBox="0 0 48 48"><path d="M32 6a18 18 0 1 0 10 30A20 20 0 0 1 32 6z"/><path d="M38 8l1.2 3L42 12l-2.8 1L38 16l-1.2-3L34 12l2.8-1z"/></svg>
+    </div>
+  </div>
+</footer>
+<script src="data/reviews.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  var page = document.body.getAttribute("data-page");
+  document.querySelectorAll("nav.main a").forEach(function(a){
+    if (a.getAttribute("data-nav") === page) a.classList.add("active");
+  });
+</script>
+</body>
+</html>

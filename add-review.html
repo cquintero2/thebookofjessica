@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Add a Review · The Book of Jessica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<style>
+  .addform{display:grid;gap:16px;max-width:680px;margin:0 auto}
+  .addform label{font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+  .addform input,.addform select,.addform textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:var(--sans);font-size:1rem;background:#fff;color:var(--text);box-sizing:border-box}
+  .addform .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .steps{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:28px auto;max-width:680px}
+  #done{display:none}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
+    <nav class="main">
+      <a href="index.html">Home</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="about.html">About Me</a>
+      <a href="contact.html" class="cta">Review Requests</a>
+    </nav>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="stars"></div>
+  <div class="wrap">
+    <p class="eyebrow">For Jessica</p>
+    <h1>Add a new review ✦</h1>
+    <p>Fill this in, download the updated files, and drop them into the <strong>data</strong> folder of the GitHub repo. That's it — the site updates itself.</p>
+  </div>
+</section>
+<main class="prose">
+  <form class="addform" id="addform">
+    <div><label for="f-title">Book title *</label><input id="f-title" required placeholder="The Midnight Library"></div>
+    <div><label for="f-author">Author</label><input id="f-author" placeholder="Matt Haig"></div>
+    <div class="row">
+      <div><label for="f-rating">Your rating</label>
+        <select id="f-rating">
+          <option value="">No rating</option><option>5</option><option>4.5</option><option>4</option>
+          <option>3.5</option><option>3</option><option>2.5</option><option>2</option><option>1.5</option><option>1</option>
+        </select></div>
+      <div><label for="f-date">Date finished</label><input id="f-date" type="date"></div>
+    </div>
+    <div class="row">
+      <div><label for="f-num">Book # of the year</label><input id="f-num" type="number" min="1" placeholder="80"></div>
+      <div><label for="f-tags">Tags (comma separated)</label><input id="f-tags" placeholder="poetry, five-star favorite"></div>
+    </div>
+    <div><label for="f-excerpt">Your take (a sentence or three)</label>
+      <textarea id="f-excerpt" rows="4" placeholder="What did you love? What will stay with you?"></textarea></div>
+    <div><label for="f-cover">Cover image URL (optional — leave blank and we'll try to find one)</label>
+      <input id="f-cover" type="url" placeholder="https://…"></div>
+    <button class="btn plum" type="submit">Create updated site files ↓</button>
+  </form>
+
+  <div class="steps" id="done">
+    <h3>✦ Almost there!</h3>
+    <p>Your browser just downloaded <strong>reviews.js</strong> and <strong>reviews.json</strong> with your new review added. Now:</p>
+    <ol>
+      <li>Open the site's GitHub repo and go into the <strong>data</strong> folder.</li>
+      <li>Click <strong>Add file → Upload files</strong> and drag in both downloaded files (they'll replace the old ones).</li>
+      <li>Click <strong>Commit changes</strong>. Give it a minute, then refresh the site — your review is live. 🎉</li>
+    </ol>
+    <p id="cover-note"></p>
+  </div>
+
+  <div class="steps">
+    <h3>☾ Even easier</h3>
+    <p>Don't feel like uploading files? Just tell Carlos (or Muse) the title, rating, and a line about the book, and it can be added for you. This page is here for whenever you want to do it yourself.</p>
+  </div>
+</main>
+<script src="data/reviews.js"></script>
+<script>
+(function(){
+  "use strict";
+  var dateEl=document.getElementById("f-date");
+  dateEl.value=new Date().toISOString().slice(0,10);
+  function download(name,text){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));
+    a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  async function findCover(title,author){
+    try{
+      var q=encodeURIComponent(title+" "+(author||""));
+      var r=await fetch("https://openlibrary.org/search.json?q="+q+"&limit=1&fields=cover_i");
+      var j=await r.json();
+      if(j.docs&&j.docs[0]&&j.docs[0].cover_i)
+        return "https://covers.openlibrary.org/b/id/"+j.docs[0].cover_i+"-L.jpg";
+    }catch(e){}
+    return null;
+  }
+  document.getElementById("addform").addEventListener("submit",async function(ev){
+    ev.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var entry={
+      title:v("f-title"), author:v("f-author")||null,
+      rating:v("f-rating")?parseFloat(v("f-rating")):null,
+      date:v("f-date")||null,
+      book_number:v("f-num")?parseInt(v("f-num"),10):null,
+      excerpt:v("f-excerpt"),
+      tags:v("f-tags")?v("f-tags").split(",").map(function(t){return t.trim();}).filter(Boolean):[],
+      cover:v("f-cover")||null, sources:[]
+    };
+    var note="";
+    if(!entry.cover){
+      entry.cover=await findCover(entry.title,entry.author);
+      note=entry.cover?"We found cover art for your book automatically. 📚":
+        "We couldn't find cover art automatically, so your review will use one of the pretty typographic covers. You can add a cover URL and redo this anytime.";
+    }
+    var reviews=(window.REVIEWS||[]).slice();
+    reviews.unshift(entry);
+    download("reviews.json",JSON.stringify(reviews,null,1));
+    setTimeout(function(){download("reviews.js","window.REVIEWS = "+JSON.stringify(reviews,null,1)+";\n");},400);
+    document.getElementById("cover-note").textContent=note;
+    var done=document.getElementById("done");
+    done.style.display="block"; done.scrollIntoView({behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+</html>
