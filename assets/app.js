@@ -357,3 +357,18 @@
     }).join("");
   }
 })();
+
+/* Mobile hamburger menu */
+(function(){
+  var btn=document.querySelector(".nav-toggle"), nav=document.getElementById("main-nav");
+  if(!btn||!nav) return;
+  btn.addEventListener("click",function(){
+    var open=nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open);
+    btn.setAttribute("aria-label",open?"Close menu":"Open menu");
+    btn.textContent=open?"✕":"☰";
+  });
+  nav.addEventListener("click",function(e){
+    if(e.target.tagName==="A"){nav.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.textContent="☰";}
+  });
+})();

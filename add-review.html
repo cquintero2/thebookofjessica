@@ -23,7 +23,8 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
-    <nav class="main">
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav class="main" id="main-nav">
       <a href="index.html">Home</a>
       <a href="reviews.html">Reviews</a>
       <a href="about.html">About Me</a>
@@ -127,5 +128,6 @@
   });
 })();
 </script>
+<script>document.querySelector('.nav-toggle').addEventListener('click',function(){var n=document.getElementById('main-nav');var open=n.classList.toggle('open');this.setAttribute('aria-expanded',open);this.textContent=open?'✕':'☰';});</script>
 </body>
 </html>
