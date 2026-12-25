@@ -9,7 +9,7 @@
 <title>Reviews · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 </head>
@@ -52,7 +52,13 @@
       <option value="title">Title A–Z</option>
     </select></div>
   </div>
-  <p class="results-note" id="results-note"></p>
+  <div class="view-row">
+    <p class="results-note" id="results-note"></p>
+    <div class="view-toggle" role="group" aria-label="Choose how reviews are displayed">
+      <button type="button" id="view-grid" aria-pressed="true">▦ Grid</button>
+      <button type="button" id="view-shelf" aria-pressed="false">☰ Shelf</button>
+    </div>
+  </div>
   <div class="grid" id="reviews-grid"></div>
 
   <div class="band">

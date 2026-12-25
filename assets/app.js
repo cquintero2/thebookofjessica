@@ -167,3 +167,193 @@
     }
   });
 })();
+
+/* ============================================================
+   Preview v2 features (local preview only — not published).
+   Boutique bookstore × illustrated reading journal.
+   Data rule: ONLY real reviews/ratings/excerpts/covers from
+   data/reviews.js. Nothing here invents a book, rating,
+   genre, mood, trope, or statistic. Features without data
+   (e.g. currently-reading) are omitted, not faked.
+   ============================================================ */
+(function () {
+  "use strict";
+  var REVIEWS = window.REVIEWS || [];
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function coverHTML(r) {
+    if (r.cover) return '<div class="cover"><img loading="lazy" src="' + esc(r.cover) +
+      '" alt="Cover of ' + esc(r.title) + '" onerror="this.remove()"></div>';
+    return '<div class="cover"><div class="typo"><div class="orn">✦ ☾ ✦</div>' +
+      '<div class="t">' + esc(r.title) + '</div>' +
+      (r.author ? '<div class="a">' + esc(r.author) + "</div>" : "") + "</div></div>";
+  }
+  function starsHTML(rating) {
+    if (rating == null) return "";
+    var out = "";
+    for (var i = 1; i <= 5; i++) out += i <= Math.round(rating) ? "★" : '<span class="dim">★</span>';
+    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">' + out + "</div>";
+  }
+
+  /* ---------- Jessica's Pick (real five-star review) ---------- */
+  var pickEl = document.getElementById("pick-card");
+  if (pickEl) {
+    var pick = REVIEWS.filter(function (r) {
+      return r.title === "What Kind of Paradise" && r.rating === 5;
+    })[0] || REVIEWS.filter(function (r) { return r.rating === 5; })[0];
+    if (pick) {
+      pickEl.innerHTML =
+        '<span class="pick-label">Jessica\'s pick ✦</span>' +
+        '<div class="feature-inner"><div class="feature-cover">' + coverHTML(pick) + "</div>" +
+        '<div class="feature-body"><h3>' + esc(pick.title) + "</h3>" +
+        (pick.author ? '<p class="author">by ' + esc(pick.author) + "</p>" : "") +
+        starsHTML(pick.rating) +
+        (pick.excerpt ? '<p class="excerpt">“' + esc(pick.excerpt) + '”</p>' : "") +
+        '<p class="reading-note">from the five-star shelf</p>' +
+        "</div></div>";
+    }
+  }
+
+  /* ---------- Modal (Surprise Me + dedication) ---------- */
+  var backdrop = document.getElementById("modal-backdrop");
+  var modalBody = document.getElementById("modal-body");
+  var lastFocus = null;
+  function openModal(html) {
+    if (!backdrop) return;
+    lastFocus = document.activeElement;
+    modalBody.innerHTML = html;
+    backdrop.hidden = false;
+    document.getElementById("modal-close").focus();
+  }
+  function closeModal() {
+    if (!backdrop) return;
+    backdrop.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  }
+  if (backdrop) {
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) closeModal(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !backdrop.hidden) closeModal();
+    });
+  }
+
+  /* ---------- Surprise Me: random REAL five-star review ---------- */
+  function surprise() {
+    var five = REVIEWS.filter(function (r) { return r.rating === 5; });
+    if (!five.length) return;
+    var r = five[Math.floor(Math.random() * five.length)];
+    openModal(
+      '<span class="pick-label">the shelf has spoken ✦</span>' +
+      '<div class="feature-inner"><div class="feature-cover">' + coverHTML(r) + "</div>" +
+      '<div class="feature-body"><h2 id="modal-title">' + esc(r.title) + "</h2>" +
+      (r.author ? '<p class="author">by ' + esc(r.author) + "</p>" : "") +
+      starsHTML(r.rating) +
+      (r.excerpt ? '<p class="excerpt">“' + esc(r.excerpt) + '”</p>' : "") +
+      "</div></div>" +
+      '<p class="surprise-again"><button class="btn plum" id="surprise-again" type="button">✦ Another one</button></p>'
+    );
+    var again = document.getElementById("surprise-again");
+    if (again) again.addEventListener("click", surprise);
+  }
+  ["surprise-btn", "surprise-btn-2"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", surprise);
+  });
+
+  /* ---------- Hidden Christmas dedication ---------- */
+  var star = document.getElementById("dedication-star");
+  if (star) {
+    star.addEventListener("click", function () {
+      openModal(
+        '<span class="pick-label">you found the star ✦</span>' +
+        '<h2 id="modal-title">For Jessica</h2>' +
+        '<div class="dedication-text">' +
+        "<p>For more than ten years you've been doing this — reading a book, thinking hard about it, and telling the truth about what you found. You never waited for permission, and you never needed a bigger platform to make it count.</p>" +
+        "<p>This site is just me gathering up what was already there, so you can see it the way I do: a real body of work, by a real reviewer — and, one day soon, an author.</p>" +
+        "<p>Keep going. I'll be on the next shelf over, cheering.</p></div>" +
+        '<p class="dedication-sign">— Carlos</p>' +
+        '<p class="dedication-date">Christmas 2026</p>'
+      );
+    });
+  }
+
+  /* ---------- Shooting stars (skipped for reduced motion) ---------- */
+  var hero = document.querySelector(".hero");
+  if (hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement("span");
+      s.className = "shooting-star";
+      s.setAttribute("aria-hidden", "true");
+      s.style.left = (55 + i * 14) + "%";
+      s.style.top = (8 + i * 16) + "%";
+      s.style.animationDelay = (i * 2.7) + "s";
+      hero.appendChild(s);
+    }
+  }
+
+  /* ---------- Reviews: grid / shelf toggle ---------- */
+  var grid = document.getElementById("reviews-grid");
+  var btnGrid = document.getElementById("view-grid");
+  var btnShelf = document.getElementById("view-shelf");
+  if (grid && btnGrid && btnShelf) {
+    function setView(shelf) {
+      grid.classList.toggle("shelf", shelf);
+      btnGrid.setAttribute("aria-pressed", String(!shelf));
+      btnShelf.setAttribute("aria-pressed", String(shelf));
+      try { localStorage.setItem("tbj-view", shelf ? "shelf" : "grid"); } catch (e) {}
+    }
+    btnGrid.addEventListener("click", function () { setView(false); });
+    btnShelf.addEventListener("click", function () { setView(true); });
+    var saved = null;
+    try { saved = localStorage.getItem("tbj-view"); } catch (e) {}
+    if (saved === "shelf") setView(true);
+  }
+})();
+
+/* Preview v2: reading-journal stats, computed from real archive data.
+   Ratings average covers rated reviews only (58 of 125 state no rating
+   and are excluded, never estimated). */
+(function () {
+  "use strict";
+  var el = document.getElementById("journal-stats");
+  if (!el) return;
+  var REVIEWS = window.REVIEWS || [];
+  var rated = REVIEWS.filter(function (r) { return r.rating != null; });
+  var five = REVIEWS.filter(function (r) { return r.rating === 5; });
+  var avg = rated.length
+    ? (rated.reduce(function (a, r) { return a + r.rating; }, 0) / rated.length) : null;
+  var authorCounts = {};
+  REVIEWS.forEach(function (r) { if (r.author) authorCounts[r.author] = (authorCounts[r.author] || 0) + 1; });
+  var topAuthor = Object.keys(authorCounts).sort(function (a, b) {
+    return authorCounts[b] - authorCounts[a];
+  })[0];
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  var cards = [
+    { num: REVIEWS.length, lbl: "reviews gathered in this archive", hand: "and counting…" },
+    { num: avg ? avg.toFixed(2) + " ★" : "—",
+      lbl: "average across the " + rated.length + " reviews that state a rating", hand: "honest, not inflated" },
+    { num: five.length, lbl: "five-star favorites on the shelf", hand: "the rare ones ✦" }
+  ];
+  if (topAuthor && authorCounts[topAuthor] > 1) {
+    cards.push({ num: authorCounts[topAuthor] + "×",
+      lbl: "reviews of " + topAuthor + " — the most-reviewed author here", hand: "a shelf of her own" });
+  }
+  el.innerHTML = cards.map(function (c) {
+    return '<div class="journal-stat"><div class="num">' + esc(c.num) + '</div>' +
+      '<div class="lbl">' + esc(c.lbl) + '</div><div class="hand">' + esc(c.hand) + "</div></div>";
+  }).join("");
+  var bars = document.getElementById("rating-bars");
+  if (bars && rated.length) {
+    var dist = {};
+    rated.forEach(function (r) { dist[r.rating] = (dist[r.rating] || 0) + 1; });
+    var max = Math.max.apply(null, Object.values(dist));
+    bars.innerHTML = Object.keys(dist).sort(function (a, b) { return b - a; }).map(function (k) {
+      return '<div class="ratingbar"><span>' + k + ' ★</span><div class="bar" style="width:' +
+        Math.max(4, Math.round(dist[k] / max * 100)) + '%"></div><span class="n">' + dist[k] + "</span></div>";
+    }).join("");
+  }
+})();

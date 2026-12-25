@@ -9,7 +9,7 @@
 <title>Home · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 </head>
@@ -28,6 +28,8 @@
 </header>
 <section class="hero">
   <div class="stars"></div><div class="moon"></div>
+  <!-- Hidden Christmas dedication: the brighter gold star opens a note from Carlos. -->
+  <button class="dedication-star" id="dedication-star" type="button" aria-haspopup="dialog" aria-label="A hidden Christmas note — open it">✦</button>
   <div class="wrap">
     <p class="eyebrow">Reader · Reviewer · Author-in-the-making</p>
     <h1>I read it. Here's what<br>I <em>really</em> thought.</h1>
@@ -35,6 +37,7 @@
     <div class="actions">
       <a class="btn gold" href="reviews.html">Browse the reviews</a>
       <a class="btn ghost" href="contact.html">Authors: request a review</a>
+      <button class="btn ghost" id="surprise-btn" type="button">✦ Surprise me</button>
     </div>
   </div>
 </section>
@@ -46,6 +49,22 @@
     <div class="stat"><div class="num" id="stat-year-count">—</div><div class="lbl" id="stat-year-label">books reviewed this year</div></div>
     <div class="stat"><div class="num" id="stat-five">—</div><div class="lbl">five-star favorites</div></div>
   </div>
+
+
+  <!-- PREVIEW V2 (local preview only, not published).
+       Jessica's Pick + Surprise Me use ONLY real reviews from data/reviews.js.
+       No currently-reading feature: we have no data for it, so it is omitted
+       until Jessica provides her current book. -->
+  <section class="block preview-duo" aria-label="Featured reading">
+    <article class="feature-card pick-card" id="pick-card"></article>
+    <article class="feature-card surprise-card">
+      <span class="reading-label">can't decide what to read next?</span>
+      <h3 class="surprise-heading">Let the shelf choose for you</h3>
+      <p class="excerpt">One tap pulls a random book from Jessica's five-star shelf — the rare ones she'd press into a stranger's hands.</p>
+      <p><button class="btn plum" id="surprise-btn-2" type="button">✦ Surprise me</button></p>
+      <p class="reading-note">trust me. — J.</p>
+    </article>
+  </section>
 
   <section class="block">
     <h2>Latest from the shelf</h2>
@@ -70,6 +89,17 @@
     <div class="yearbars" id="year-bars"></div>
   </section>
 
+
+  <!-- PREVIEW V2 stats: computed in JS from data/reviews.js only.
+       Averages use rated reviews only and say so; nothing is estimated. -->
+  <section class="block">
+    <h2>From the reading journal</h2>
+    <div class="rule"></div>
+    <p class="sub">Counted from the reviews gathered here — nothing rounded up, nothing guessed.</p>
+    <div class="journal-stats" id="journal-stats"></div>
+    <div class="rating-bars" id="rating-bars" aria-label="How the rated reviews break down by star rating"></div>
+  </section>
+
   <div class="band">
     <h2>Writing a book? I'd love to read it. ☾</h2>
     <p>I review advance reader copies and finished books with the same honesty I've brought to every review here — and I share them with a community that actually buys books.</p>
@@ -90,6 +120,13 @@
     </div>
   </div>
 </footer>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
 <script src="data/reviews.js"></script>
 <script src="assets/app.js"></script>
 <script>
