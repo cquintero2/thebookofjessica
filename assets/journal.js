@@ -21,18 +21,15 @@ function review(r,origin){
  let a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent='View on '+(s.platform==='goodreads'?'Goodreads':'Facebook')+' ↗';dialog.querySelector('.links').append(a)}
 
  const tools=document.createElement('div');tools.className='reader-tools';
- tools.innerHTML='<button class="tone"></button><label>Text size <select aria-label="Review text size"><option value="18">Small</option><option value="20">Medium</option><option value="23">Large</option><option value="26">Extra large</option></select></label>';
+ tools.innerHTML='<button class="tone"></button>';
  dialog.querySelector('.by').after(tools);
- const tone=tools.querySelector('button'),size=tools.querySelector('select');
+ const tone=tools.querySelector('button');
  function theme(dim){
   dialog.classList.toggle('dim-page',dim);
   tone.textContent=dim?'☀ Paper view':'☾ Night view';
  }
  theme(read('dim')==='yes');
  tone.onclick=()=>{const dim=!dialog.classList.contains('dim-page');theme(dim);save('dim',dim?'yes':'no')};
- size.value=read('size')||'20';
- function resize(){dialog.style.setProperty('--size',size.value+'px')}
- resize();size.onchange=()=>{resize();save('size',size.value)};
  if(origin){
   const cards=all('.card[data-book]'),index=cards.indexOf(origin);
   if(cards.length>1){
