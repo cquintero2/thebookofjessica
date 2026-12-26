@@ -10,20 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
-</head>
+<link rel="stylesheet" href="assets/journal.css"></head>
 <body data-page="contact">
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
-    <div class="reader-controls" aria-label="Reading options">
-      <div class="text-size" role="group" aria-label="Text size">
-        <button type="button" data-text-size="1" aria-label="Text size 1, smallest">A</button>
-        <button type="button" data-text-size="2" aria-label="Text size 2">A</button>
-        <button type="button" data-text-size="3" aria-label="Text size 3">A</button>
-        <button type="button" data-text-size="4" aria-label="Text size 4, largest">A</button>
-      </div>
-      <button type="button" id="night-toggle" aria-pressed="false">☾ Night</button>
-    </div>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
     <nav class="main" id="main-nav">
       <a href="index.html" data-nav="home">Home</a>
@@ -34,8 +25,8 @@
     </nav>
   </div>
 </header>
-<section class="page-hero moonlit-hero">
-  <div class="stars"></div><div class="moon small-moon" aria-hidden="true"></div>
+<section class="page-hero">
+  <div class="stars"></div>
   <div class="wrap">
     <p class="eyebrow">Contact · Review requests</p>
     <h1>Send me your story ☾</h1>
@@ -43,7 +34,7 @@
   </div>
 </section>
 
-<main class="prose request-page">
+<main class="prose">
   <div class="two-col">
     <div class="panel">
       <h3>✦ What I love to read</h3>
@@ -87,7 +78,7 @@
   <div class="wrap">
     <div>
       <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
-      <p class="small">Honest reviews from a lifelong reader — gathered from over a decade of posts, one book at a time. Find your voice, and when you do, fill the damn silence.</p>
+      <p class="small">Honest reviews from a lifelong reader — gathered from over a decade of posts, one book at a time.</p>
       <p class="small"><a href="https://www.goodreads.com/user/show/4222022-jessica-m-cavazos" target="_blank" rel="noopener">Goodreads</a> · <a href="https://www.facebook.com/thebookofjessica" target="_blank" rel="noopener">Facebook</a> · <a href="contact.html">Request a review</a></p>
     </div>
     <div class="motifs" aria-hidden="true">
@@ -105,5 +96,5 @@
     if (a.getAttribute("data-nav") === page) a.classList.add("active");
   });
 </script>
-</body>
+<script src="assets/journal.js"></script></body>
 </html>

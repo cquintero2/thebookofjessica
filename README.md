@@ -18,7 +18,11 @@ Plain static HTML/CSS/JS. No build step. Perfect for GitHub Pages.
 - `data/reviews.js` / `data/reviews.json` — the extracted review archive
   (title, author, rating, date, book-of-the-year number, short excerpt of
   her take, cover image, links to original posts)
-- `assets/style.css`, `assets/app.js` — design + rendering/filter logic
+- `assets/style.css`, `assets/journal.css`, `assets/library.css`,
+  `assets/app.js`, `assets/journal.js`, `assets/library.js` — design +
+  rendering/filter logic (ChatGPT preview code, adopted 2026-12-26;
+  the reading-nook painting is embedded in `journal.css` as a compressed
+  WebP data URI because the publishing route is text-only)
 
 ## Preview locally
 
@@ -57,12 +61,13 @@ python3 -m http.server 8000
 
 - Live at https://thebookofjessica.com (GitHub Pages, custom domain, HTTPS).
 - Jessica approved design ideas 01–17 and 19–24 and chose to publish and
-  make the site searchable, so `noindex` was removed from every page.
+  make the site searchable, so `noindex` was removed from the main pages
+  (`add-review.html` stays noindex).
   Idea 18 (seasonal touches / season picker) was declined — moonlight only.
 - Currently reading: *Fruit Fly* by Josh Silver (no page number shown).
-- Browse-by-mood labels (22) and more-books-to-try pairings (23) are
-  Jessica's own choices; the structure is in place but empty until she
-  supplies them. Nothing is invented.
+- Browse-by-mood labels (22), more-books-to-try pairings (23), and
+  save-for-later (21) are not in the ChatGPT code base yet; mood labels
+  and pairings are Jessica's own choices and nothing is invented.
 - No Instagram links anywhere (Jessica wants to wait); Goodreads is linked.
   Review cards never link to her Instagram posts.
 - Contact email on the site: TheBookofJessica@gmail.com. Genre preferences
