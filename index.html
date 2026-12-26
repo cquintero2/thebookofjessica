@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- TODO at launch: remove the noindex line below so search engines can find the site -->
-<meta name="robots" content="noindex">
 <meta name="description" content="The Book of Jessica — a decade of honest book reviews by Jessica M. Cavazos, reader, reviewer, and author-in-the-making.">
 <title>Home · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +15,15 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
+    <div class="reader-controls" aria-label="Reading options">
+      <div class="text-size" role="group" aria-label="Text size">
+        <button type="button" data-text-size="1" aria-label="Text size 1, smallest">A</button>
+        <button type="button" data-text-size="2" aria-label="Text size 2">A</button>
+        <button type="button" data-text-size="3" aria-label="Text size 3">A</button>
+        <button type="button" data-text-size="4" aria-label="Text size 4, largest">A</button>
+      </div>
+      <button type="button" id="night-toggle" aria-pressed="false">☾ Night</button>
+    </div>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
     <nav class="main" id="main-nav">
       <a href="index.html" data-nav="home">Home</a>
@@ -31,7 +38,7 @@
   <div class="stars"></div><div class="moon"></div>
   <!-- Hidden Christmas dedication: the brighter gold star opens a note from Carlos. -->
   <button class="dedication-star" id="dedication-star" type="button" aria-haspopup="dialog" aria-label="A hidden Christmas note — open it">✦</button>
-  <div class="wrap">
+  <div class="wrap hero-grid"><div class="hero-copy">
     <p class="eyebrow">Reader · Reviewer · Author-in-the-making</p>
     <h1>I read it. Here's what<br>I <em>really</em> thought.</h1>
     <p class="lede">I'm Jessica — for over ten years I've been reading, reviewing, and keeping count, one honest review at a time. This is my shelf, my notebook, and my love letter to stories.</p>
@@ -40,32 +47,60 @@
       <a class="btn ghost" href="contact.html">Authors: request a review</a>
       <button class="btn ghost" id="surprise-btn" type="button">✦ Surprise me</button>
     </div>
+    </div>
+    <div class="nook" aria-label="A moonlit reading nook illustration">
+      <div class="nook-window" aria-hidden="true">
+        <span class="nook-moon"></span>
+        <span class="window-shooting-star ws1"></span><span class="window-shooting-star ws2"></span>
+        <span class="nook-star" style="left:18%;top:16%"></span><span class="nook-star" style="left:34%;top:30%"></span>
+        <span class="nook-star" style="left:58%;top:12%"></span><span class="nook-star" style="left:76%;top:38%"></span>
+        <span class="nook-star" style="left:24%;top:48%"></span><span class="nook-star" style="left:66%;top:58%"></span>
+      </div>
+      <div class="nook-scene">
+        <div class="lamp" aria-hidden="true"><span class="lamp-glow"></span><span class="lamp-shade"></span><span class="lamp-stem"></span><span class="lamp-base"></span></div>
+        <button class="book-stack" id="midnight-library-btn" type="button" aria-haspopup="dialog" aria-label="A stack of books — tap for a hidden game, The Midnight Library">
+          <span class="stack-book b1"></span><span class="stack-book b2"></span><span class="stack-book b3"></span><span class="stack-book b4"></span>
+        </button>
+        <div class="tea" aria-hidden="true"><span class="steam s1"></span><span class="steam s2"></span><span class="cup"></span></div>
+      </div>
+      <p class="nook-note hand">psst — tap the book stack ☾</p>
+    </div>
   </div>
 </section>
 
 <div class="wrap">
-  <div class="stats">
-    <div class="stat"><div class="num" id="stat-reviews">—</div><div class="lbl">reviews gathered</div></div>
-    <div class="stat"><div class="num" id="stat-years">—</div><div class="lbl">years of reading</div></div>
-    <div class="stat"><div class="num" id="stat-year-count">—</div><div class="lbl" id="stat-year-label">books reviewed this year</div></div>
-    <div class="stat"><div class="num" id="stat-five">—</div><div class="lbl">five-star favorites</div></div>
-  </div>
-
-
-  <!-- PREVIEW V2 (local preview only, not published).
-       Jessica's Pick + Surprise Me use ONLY real reviews from data/reviews.js.
-       No currently-reading feature: we have no data for it, so it is omitted
-       until Jessica provides her current book. -->
   <section class="block preview-duo" aria-label="Featured reading">
     <article class="feature-card pick-card" id="pick-card"></article>
-    <article class="feature-card surprise-card">
-      <span class="reading-label">can't decide what to read next?</span>
-      <h3 class="surprise-heading">Let the shelf choose for you</h3>
-      <p class="excerpt">One tap pulls a random book from Jessica's five-star shelf — the rare ones she'd press into a stranger's hands.</p>
-      <p><button class="btn plum" id="surprise-btn-2" type="button">✦ Surprise me</button></p>
-      <p class="reading-note">trust me. — J.</p>
-    </article>
+    <div class="duo-side">
+      <article class="feature-card bookmark-card" aria-label="Currently reading">
+        <span class="reading-label">currently reading ☾</span>
+        <div class="bookmark-inner">
+          <div class="bookmark-cover" aria-hidden="true"><span class="orn">✦ ☾ ✦</span><span class="t">Fruit Fly</span><span class="a">Josh Silver</span></div>
+          <div>
+            <h3>Fruit Fly</h3>
+            <p class="author">by Josh Silver</p>
+            <p class="excerpt">On Jessica's nightstand right now.</p>
+          </div>
+        </div>
+      </article>
+      <article class="feature-card surprise-card">
+        <span class="reading-label">can't decide what to read next?</span>
+        <h3 class="surprise-heading">Let the shelf choose for you</h3>
+        <p class="excerpt">One tap pulls a random book from Jessica's five-star shelf — the rare ones she'd press into a stranger's hands.</p>
+        <p><button class="btn plum" id="surprise-btn-2" type="button">✦ Surprise me</button></p>
+        <p class="reading-note">trust me. — J.</p>
+      </article>
+    </div>
   </section>
+
+
+  <nav class="small-counters" aria-label="Archive totals">
+    <a href="reviews.html"><strong id="stat-reviews">—</strong> reviews gathered</a>
+    <a href="#year-in-books"><strong id="stat-years">—</strong> years of reading</a>
+    <a href="reviews.html" id="stat-year-link"><strong id="stat-year-count">—</strong> <span id="stat-year-label">books reviewed this year</span></a>
+    <a href="reviews.html?rating=5" class="gold-link"><strong id="stat-five">—</strong> five-star favorites ✦</a>
+    <a href="reviews.html?saved=1"><strong id="stat-saved">0</strong> saved for later</a>
+  </nav>
 
   <section class="block">
     <h2>Latest from the shelf</h2>
@@ -76,10 +111,10 @@
   </section>
 
   <section class="block">
-    <h2>The five-star shelf ✦</h2>
+    <h2 class="gold-heading">The five-star shelf ✦</h2>
     <div class="rule"></div>
     <p class="sub">The rare ones. The books I'd press into a stranger's hands and say: <em>trust me.</em></p>
-    <div class="grid" id="favorites-grid"></div>
+    <div class="grid gold-shelf" id="favorites-grid"></div>
     <p style="margin-top:26px"><a class="btn plum" href="reviews.html?rating=5">All five-star reads →</a></p>
   </section>
 
@@ -90,6 +125,14 @@
     <div class="yearbars" id="year-bars"></div>
   </section>
 
+
+  <section class="block" id="year-in-books">
+    <h2>A year in books</h2>
+    <div class="rule"></div>
+    <p class="sub">Pick a year to revisit it — counted only from the reviews gathered in this archive.</p>
+    <div class="year-picker" id="year-picker" role="group" aria-label="Choose a year"></div>
+    <div id="year-recap"></div>
+  </section>
 
   <!-- PREVIEW V2 stats: computed in JS from data/reviews.js only.
        Averages use rated reviews only and say so; nothing is estimated. -->

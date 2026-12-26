@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- TODO at launch: remove the noindex line below so search engines can find the site -->
-<meta name="robots" content="noindex">
 <meta name="description" content="The Book of Jessica — a decade of honest book reviews by Jessica M. Cavazos, reader, reviewer, and author-in-the-making.">
 <title>Reviews · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +15,15 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
+    <div class="reader-controls" aria-label="Reading options">
+      <div class="text-size" role="group" aria-label="Text size">
+        <button type="button" data-text-size="1" aria-label="Text size 1, smallest">A</button>
+        <button type="button" data-text-size="2" aria-label="Text size 2">A</button>
+        <button type="button" data-text-size="3" aria-label="Text size 3">A</button>
+        <button type="button" data-text-size="4" aria-label="Text size 4, largest">A</button>
+      </div>
+      <button type="button" id="night-toggle" aria-pressed="false">☾ Night</button>
+    </div>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
     <nav class="main" id="main-nav">
       <a href="index.html" data-nav="home">Home</a>
@@ -46,6 +53,8 @@
       <option value="4plus">Four stars &amp; up</option>
       <option value="rated">Rated reviews</option>
     </select></div>
+    <div class="filter-actions"><button type="button" class="btn plum clear-filters" id="clear-filters">Clear filters</button>
+    <button type="button" class="btn ghost-dark" id="saved-toggle" aria-pressed="false">Saved for later (<span id="saved-count">0</span>)</button></div>
     <div><label for="f-sort">Sort</label><select id="f-sort">
       <option value="newest">Newest first</option>
       <option value="oldest">Oldest first</option>
@@ -56,12 +65,26 @@
   <div class="view-row">
     <p class="results-note" id="results-note"></p>
     <div class="view-toggle" role="group" aria-label="Choose how reviews are displayed">
-      <button type="button" id="view-grid" aria-pressed="true">▦ Grid</button>
-      <button type="button" id="view-shelf" aria-pressed="false">☰ Shelf</button>
+      <button type="button" id="view-grid" aria-pressed="false">▦ Grid</button>
+      <button type="button" id="view-shelf" aria-pressed="true">☰ Shelf</button>
     </div>
   </div>
-  <div class="grid" id="reviews-grid"></div>
+  <div class="grid shelf" id="reviews-grid"></div>
 
+  <details class="awaiting-choices">
+    <summary>Coming with Jessica's choices ☾</summary>
+    <div class="awaiting-grid">
+      <section aria-label="Browse by mood">
+        <h3>Browse by mood</h3>
+        <p>Mood labels will be Jessica's own choices for each book. None have been added yet, so there's nothing to browse here for now.</p>
+        <div class="mood-list" id="mood-list"></div>
+      </section>
+      <section aria-label="More books to try">
+        <h3>More books to try</h3>
+        <p>Each review can point to another book Jessica personally pairs with it. She hasn't chosen pairings yet, so none are shown.</p>
+      </section>
+    </div>
+  </details>
   <div class="band">
     <h2>Don't see your book here yet?</h2>
     <p>Authors and publishers: I accept advance reader copies and review requests. Here's how to pitch me.</p>
@@ -82,6 +105,12 @@
     </div>
   </div>
 </footer>
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
 <script src="data/reviews.js"></script>
 <script src="assets/app.js"></script>
 <script>

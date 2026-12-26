@@ -3,13 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- TODO at launch: remove the noindex line below so search engines can find the site -->
-<meta name="robots" content="noindex">
 <meta name="description" content="The Book of Jessica — a decade of honest book reviews by Jessica M. Cavazos, reader, reviewer, and author-in-the-making.">
 <title>About Me · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 </head>
@@ -17,6 +15,15 @@
 <header class="site">
   <div class="wrap">
     <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
+    <div class="reader-controls" aria-label="Reading options">
+      <div class="text-size" role="group" aria-label="Text size">
+        <button type="button" data-text-size="1" aria-label="Text size 1, smallest">A</button>
+        <button type="button" data-text-size="2" aria-label="Text size 2">A</button>
+        <button type="button" data-text-size="3" aria-label="Text size 3">A</button>
+        <button type="button" data-text-size="4" aria-label="Text size 4, largest">A</button>
+      </div>
+      <button type="button" id="night-toggle" aria-pressed="false">☾ Night</button>
+    </div>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">☰</button>
     <nav class="main" id="main-nav">
       <a href="index.html" data-nav="home">Home</a>
@@ -27,15 +34,15 @@
     </nav>
   </div>
 </header>
-<section class="page-hero">
-  <div class="stars"></div>
+<section class="page-hero moonlit-hero">
+  <div class="stars"></div><div class="moon small-moon" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow">About me</p>
     <h1>Hi, I'm Jessica. 📖</h1>
   </div>
 </section>
 
-<main class="prose">
+<main class="prose journal-page">
   <p>I'm a bibliophile. I started reviewing books for fun, and so I could remember how I felt about a certain book. Then I thought my reviews could help others find their next read.</p>
 
   <p>For more than ten years, I've been finishing a book, sitting with it for a moment, and writing down what it did to me. I love reading all types of books, but I mostly gravitate toward fiction, thrillers, historical fiction, and nonfiction.</p>

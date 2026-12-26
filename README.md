@@ -1,6 +1,6 @@
 # The Book of Jessica ✦
 
-A surprise gift website gathering Jessica M. Cavazos's book reviews into one
+Jessica M. Cavazos's book-review website — originally a surprise gift from Carlos (revealed Christmas 2026), now hers to grow. A website gathering Jessica M. Cavazos's book reviews into one
 searchable archive — built to position her as the reviewer (and
 author-in-the-making) she already is, and to attract ARC / review requests
 from authors and publishers.
@@ -13,7 +13,7 @@ Plain static HTML/CSS/JS. No build step. Perfect for GitHub Pages.
   five-star shelf, reviews-by-year chart, ARC call-to-action
 - `reviews.html` — full archive with search, year/rating filters, sorting
   (deep-linkable, e.g. `reviews.html?rating=5`)
-- `about.html` — About Me (**draft copy** — Jessica/Carlos to personalize)
+- `about.html` — About Me (Jessica-approved wording; journal look)
 - `contact.html` — review requests + review policy for authors/publishers
 - `data/reviews.js` / `data/reviews.json` — the extracted review archive
   (title, author, rating, date, book-of-the-year number, short excerpt of
@@ -53,22 +53,21 @@ python3 -m http.server 8000
 4. Repo → Settings → Pages → Custom domain: enter the domain, save, and
    enable **Enforce HTTPS** once the certificate is issued.
 
-## Before launch — TODO
+## Status (2026-12-26)
 
-- [ ] **Contact email**: replace the placeholder
-  `TODO-review-requests@example.com` in `contact.html` with a real
-  review-request email (a dedicated address is a nice touch).
-- [ ] **About copy**: `about.html` is draft copy written from known facts
-  only — Jessica should make it hers. Same for genre preferences and
-  accepted formats on `contact.html` (marked with TODO comments).
-- [ ] **Remove `noindex`**: every page has
-  `<meta name="robots" content="noindex">` so search engines ignore the
-  site while it's a surprise. Delete that line at launch.
-- [ ] **Domain**: buy it, add the `CNAME` file, set DNS (above).
-- [ ] **Her call**: her Instagram is private, so let Jessica decide when
-  the site goes public on the domain. Review cards do not link to her
-  Instagram posts; Carlos will ask Jessica whether she wants an Instagram
-  link in her About Me before adding one.
+- Live at https://thebookofjessica.com (GitHub Pages, custom domain, HTTPS).
+- Jessica approved design ideas 01–17 and 19–24 and chose to publish and
+  make the site searchable, so `noindex` was removed from every page.
+  Idea 18 (seasonal touches / season picker) was declined — moonlight only.
+- Currently reading: *Fruit Fly* by Josh Silver (no page number shown).
+- Browse-by-mood labels (22) and more-books-to-try pairings (23) are
+  Jessica's own choices; the structure is in place but empty until she
+  supplies them. Nothing is invented.
+- No Instagram links anywhere (Jessica wants to wait); Goodreads is linked.
+  Review cards never link to her Instagram posts.
+- Contact email on the site: TheBookofJessica@gmail.com. Genre preferences
+  and accepted formats on `contact.html` still carry TODO comments for
+  Jessica to personalize.
 
 ## Data coverage notes
 
@@ -88,7 +87,7 @@ Gathered 2026-12-25 via Carlos's linked accounts:
 - Excerpts are short summaries of Jessica's own take; publisher "Book
   overview" blurbs were excluded. Personal/family posts were excluded
   entirely. Each card links back to the original post.
-- Covers come from Open Library (96 of 125 found); the rest use elegant
+- Covers come from Open Library / Internet Archive (116 of 125 found); the rest use elegant
   typographic placeholders. No expiring social-media CDN images are used.
 - **23 uncertain posts** (possible reviews with unparseable/missing titles,
   currently-reading posts, etc.) were flagged for Carlos to review rather
