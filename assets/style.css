@@ -156,7 +156,7 @@ footer.site .small{font-size:.88rem;color:#a794c4;max-width:520px}
 .dedication-text{font-size:1.08rem;color:#43365a}
 .dedication-sign{font-family:var(--hand);font-size:1.9rem;color:var(--plum);margin:18px 0 0}
 .dedication-date{color:var(--muted);font-size:.9rem}
-.surprise-again{margin-top:20px}
+.surprise-again{margin-top:20px;display:flex;align-items:center;flex-wrap:wrap;gap:14px}
 
 /* The hidden dedication star */
 .dedication-star{position:absolute;left:12%;top:64px;background:none;border:none;color:var(--gold2);font-size:1.7rem;cursor:pointer;padding:10px;line-height:1;text-shadow:0 0 14px rgba(229,194,107,.95),0 0 34px rgba(229,194,107,.6);animation:dedicationPulse 3.2s ease-in-out infinite;z-index:3}

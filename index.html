@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The Book of Jessica — a decade of honest book reviews by Jessica M. Cavazos, reader, reviewer, and author-in-the-making.">
+<meta name="description" content="Explore Jessica M. Cavazos’s reading journal, book reviews, and five-star favorites.">
 <title>Home · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://covers.openlibrary.org/b/id/15093322-M.jpg"><link rel="stylesheet" href="assets/style.css">
+<link rel="preload" as="image" href="https://covers.openlibrary.org/b/id/15234864-L.jpg"><link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 <link rel="stylesheet" href="assets/journal.css"><link rel="stylesheet" href="assets/library.css"></head>
 <body data-page="home">
@@ -29,45 +29,33 @@
 
 <div class="scene"><div class="painting"></div><div class="sky" aria-hidden="true"><div class="stars"></div></div><div class="lamp"></div><button id="library-door" aria-label="Play The Midnight Library" aria-haspopup="dialog"></button><i class="steam"></i><i class="steam second"></i><button class="dedication-star" id="dedication-star" type="button" aria-haspopup="dialog" aria-label="A hidden Christmas note — open it">✦</button><div class="weather" aria-hidden="true"></div></div>
 <div class="wrap"><div class="intro">
-<p class="eyebrow">Reader · Reviewer · Author-in-the-making</p>
-<h1>I read it. Here’s what<br>I <em>really</em> thought.</h1>
-<p class="lede">I'm Jessica — for over ten years I've been reading, reviewing, and keeping count, one honest review at a time. This is my shelf, my notebook, and my love letter to stories.</p>
+<p class="eyebrow">Jessica M. Cavazos</p>
+<h1>My reading<br><em>journal</em></h1>
+<p class="lede">I started reviewing books for fun, and so I could remember how I felt about a certain book.</p>
 <div class="actions"><a class="btn gold" href="reviews.html">Browse the reviews</a><button class="btn ghost" id="surprise-btn">✦ Surprise me</button></div>
 </div></div></section>
 <div class="wrap">
 <section class="spotlight"><article id="pick-card"></article>
-<aside><a href="reviews.html"><strong id="stat-reviews"></strong> reviews <span>→</span></a><a href="reviews.html?rating=5"><strong id="stat-five"></strong> five-star favorites <span>→</span></a></aside></section>
-<section class="nightstand"><div><small>Currently reading</small><h2><em>Fruit Fly</em> by Josh Silver</h2></div><div class="ribbon" aria-hidden="true">✦</div></section><div class="season"><a href="#top">Back to the window ↑</a></div>
+<aside class="reading-now"><div><small>Currently reading</small><h2>Fruit Fly</h2>Josh Silver</div></aside></section>
 <section class="block">
-    <h2>Latest from the shelf</h2>
+    <h2>Latest reviews</h2>
     <div class="rule"></div>
-    <p class="sub">The most recent books to cross my nightstand — rated honestly, loved loudly when they earn it.</p>
+
     <div class="grid" id="latest-grid"></div>
     <p style="margin-top:26px"><a class="btn plum" href="reviews.html">See all reviews →</a></p>
   </section>
 
   <section class="block">
-    <h2>The five-star shelf ✦</h2>
+    <h2>Five-star reads</h2>
     <div class="rule"></div>
-    <p class="sub">The rare ones. The books I'd press into a stranger's hands and say: <em>trust me.</em></p>
+
     <div class="grid" id="favorites-grid"></div>
     <p style="margin-top:26px"><a class="btn plum" href="reviews.html?rating=5">All five-star reads →</a></p>
   </section>
 
-
-
-  <!-- PREVIEW V2 stats: computed in JS from data/reviews.js only.
-       Averages use rated reviews only and say so; nothing is estimated. -->
-  <section class="block">
-    <h2>From the reading journal</h2>
-    <div class="rule"></div>
-    <p class="sub">Counted from the reviews gathered here — nothing rounded up, nothing guessed.</p>
-    <div class="journal-stats" id="journal-stats"></div>
-  </section>
-
   <div class="band">
-    <h2>Writing a book? I'd love to read it. ☾</h2>
-    <p>I review advance reader copies and finished books with the same honesty I've brought to every review here — and I share them with a community that actually buys books.</p>
+    <h2>For authors and publishers</h2>
+    <p>I’m open to review requests for advance copies and finished books.</p>
     <a class="btn gold" href="contact.html">Send a review request</a>
   </div>
 </div>
@@ -93,6 +81,7 @@
   </div>
 </div>
 <script src="data/reviews.js"></script>
+<script src="data/details.js"></script>
 <script src="assets/app.js"></script>
 <script>
   var page = document.body.getAttribute("data-page");

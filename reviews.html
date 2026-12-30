@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The Book of Jessica — a decade of honest book reviews by Jessica M. Cavazos, reader, reviewer, and author-in-the-making.">
+<meta name="description" content="Explore Jessica M. Cavazos’s reading journal, book reviews, and five-star favorites.">
 <title>Reviews · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,7 @@
 <div class="wrap" style="padding-top:36px">
   <div class="filters">
     <div><label for="f-search">Search</label><input id="f-search" type="search" placeholder="Title, author, keyword…"></div>
+    <div><label for="genre">Genre</label><select id="genre"><option value="">All genres</option></select></div>
     <div><label for="f-year">Year</label><select id="f-year"><option value="">All years</option></select></div>
     <div><label for="f-rating">Rating</label><select id="f-rating">
       <option value="">All ratings</option>
@@ -54,11 +55,13 @@
   <div class="view-row">
     <p class="results-note" id="results-note"></p>
     <div class="view-toggle" role="group" aria-label="Choose how reviews are displayed">
-      <button type="button" id="view-grid" aria-pressed="true">▦ Grid</button>
-      <button type="button" id="view-shelf" aria-pressed="false">☰ Shelf</button>
+      <button type="button" id="view-grid" aria-pressed="true">Reviews</button>
+      <button type="button" id="view-shelf" aria-pressed="false">Covers</button>
     </div>
   </div>
   <div class="grid" id="reviews-grid"></div>
+  <button class="btn plum" id="more" hidden>Show more</button>
+  <button id="up" hidden aria-label="Back to top">↑</button>
 
   <div class="band">
     <h2>Don't see your book here yet?</h2>
@@ -81,6 +84,7 @@
   </div>
 </footer>
 <script src="data/reviews.js"></script>
+<script src="data/details.js"></script>
 <script src="assets/app.js"></script>
 <script>
   var page = document.body.getAttribute("data-page");

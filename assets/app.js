@@ -1,3 +1,13 @@
+function details(r) { return window.BOOK_DETAILS?.[bookId(r)] || {}; }
+function preview(r) { return (r.excerpt || r.review || '').slice(0, 280); }
+function bookId(r) {
+  return [r.title, r.author, r.date].filter(Boolean).join(" ").toLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+}
+function bookUrl(r) {
+  return details(r).page || "book.html?id=" + bookId(r);
+}
+
 (function () {
   "use strict";
   var REVIEWS = (window.REVIEWS || []).slice().sort(function (a, b) {
@@ -11,11 +21,7 @@
   }
   function stars(rating) {
     if (rating == null) return "";
-    var full = Math.round(rating), out = "";
-    for (var i = 1; i <= 5; i++) {
-      out += i <= full ? "★" : '<span class="dim">★</span>';
-    }
-    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">' + out + ' <span class="rating-num">' + rating + "</span></div>";
+    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">★ ' + rating + ' / 5</div>';
   }
   function fmtDate(d) {
     if (!d) return "";
@@ -30,7 +36,7 @@
   ];
   function coverHTML(r, idx) {
     if (r.cover) {
-      return '<div class="cover"><img loading="lazy" src="' + esc(r.cover) +
+      return '<div class="cover"><img loading="lazy" src="' + esc(details(r).cover || r.cover) +
         '" alt="Cover of ' + esc(r.title) + '" onerror="this.parentNode.classList.add(\'noimg\');this.remove()"></div>';
     }
     var p = PALETTES[idx % PALETTES.length];
@@ -41,21 +47,72 @@
   function sourceLinks(r) {
     var links = [];
     (r.sources || []).forEach(function (s) {
-      if (s.platform === "instagram") return; // Jessica's Instagram is private; don't link her posts
-      var label = s.platform === "goodreads" ? "Goodreads" : "Facebook";
+      if (!["goodreads","facebook"].includes(s.platform)) return;
+      var label = s.platform === "goodreads" ? "Goodreads year in books" : "Facebook";
       links.push('<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + label + " ↗</a>");
     });
     return links.join(" · ");
+  }
+  const article = document.getElementById("book-review");
+  if (article) {
+    const id = article.dataset.id || new URLSearchParams(location.search).get("id");
+    article.dataset.id = id || "";
+    const index = REVIEWS.findIndex(r => bookId(r) === id);
+    const book = REVIEWS[index];
+    if (book) {
+      document.title = book.title + " · The Book of Jessica";
+      document.querySelector('meta[name="description"]').content = preview(book);
+      const search = encodeURIComponent([book.title, book.author].filter(Boolean).join(" "));
+      const links = sourceLinks(book);
+      article.innerHTML = coverHTML(book, index) +
+        '<div class="eyebrow">From Jessica’s journal</div><h1>' + esc(book.title) + '</h1>' +
+        '<p class="book-byline">' + esc(book.author) + '<br>' + esc(fmtDate(book.date)) +
+        (book.rating != null ? ' · ' + book.rating + ' / 5 ★' : '') + '</p>' +
+        '<button class="tone" type="button"></button>' +
+        '<button id="share">Share review</button>' +
+        (book.review ? '' : '<h2>Review summary</h2>') +
+        '<p class="review-text">' + esc(book.review || book.excerpt) + '</p>' +
+        (details(book).untitled ? '' : '<div class="stores">' + Object.entries({
+          'Bookshop.org':'https://bookshop.org/search?keywords=' + search,
+          'Amazon':'https://www.amazon.com/s?k=' + search + '&i=stripbooks',
+          'Barnes & Noble':'https://www.barnesandnoble.com/s/' + search,
+          ...details(book).stores
+        }).filter(([,url])=>/^https:\/\//.test(url)).map(([name,url]) =>
+          '<a target="_blank" rel="noopener" href="' + esc(url) + '">' +
+          (details(book).stores?.[name] ? 'Buy on ' : 'Search ') + esc(name) + '</a>').join('') + '</div>') +
+        (links ? '<p>' + links + '</p>' : '') +
+        '<nav aria-label="More reviews">' +
+        (index ? '<a href="' + bookUrl(REVIEWS[index-1]) + '">← Previous</a>' : '') +
+        (index+1 < REVIEWS.length ? '<a href="' + bookUrl(REVIEWS[index+1]) + '">Next →</a>' : '') + '</nav>';
+    }
+  }
+
+  if (article && article.querySelector('#share')) {
+    const share = article.querySelector('#share');
+    share.onclick = async () => {
+      try {
+        if (navigator.share) return await navigator.share({title:document.title,url:location.href});
+        await navigator.clipboard.writeText(location.href);
+        share.textContent = "Link copied";
+      } catch (e) { if (e.name !== "AbortError") prompt("Copy this link", location.href); }
+    };
+    if (document.referrer && new URL(document.referrer).origin===location.origin && new URL(document.referrer).pathname.endsWith('/reviews.html') && history.length>1) {
+      const back = document.querySelector('.reader > a');
+      back.textContent='← Back to results';
+      back.href=document.referrer;
+      back.onclick=e=>{if(!e.metaKey && !e.ctrlKey){e.preventDefault();history.back()}};
+    }
   }
   function cardHTML(r, idx) {
     var tags = (r.tags || []).map(function (t) {
       return '<span class="tag">' + esc(t) + "</span>";
     }).join("");
     return '<article class="card" data-book="' + window.REVIEWS.indexOf(r) + '">' + coverHTML(r, idx) +
-      '<div class="body"><h3>' + esc(r.title) + "</h3>" +
+      '<div class="body"><h3><a href="' + bookUrl(r) + '">' + esc(r.title) + "</a></h3>" +
       (r.author ? '<p class="author">by ' + esc(r.author) + "</p>" : "") +
       stars(r.rating) +
-      (r.excerpt ? '<p class="excerpt">' + esc(r.excerpt) + "</p>" : '<p class="excerpt"></p>') +
+      '<p class="excerpt">' + esc(preview(r)) + '</p>' +
+      '<div class="card-actions"><a href="'+bookUrl(r)+'">'+(r.review?'Read review':'View book')+' →</a>' + '</div>' +
       (tags ? '<div class="tags">' + tags + "</div>" : "") +
       '<div class="meta"><span>' + fmtDate(r.date) +
       (r.book_number ? ' · <span class="badge">Book #' + r.book_number + " of the year</span>" : "") +
@@ -70,38 +127,11 @@
   }
 
   /* ---------- Home ---------- */
-  if (document.getElementById("stat-reviews")) {
-    var years = {};
-    REVIEWS.forEach(function (r) { if (r.date) years[r.date.slice(0, 4)] = true; });
-    var yearList = Object.keys(years).sort();
-    var thisYear = String(new Date().getFullYear());
-    var latestYear = yearList[yearList.length - 1] || thisYear;
-    var booksLatestYear = REVIEWS.filter(function (r) {
-      return r.date && r.date.slice(0, 4) === latestYear;
-    }).length;
-    var fiveStar = REVIEWS.filter(function (r) { return r.rating === 5; });
-    document.getElementById("stat-reviews").textContent = REVIEWS.length;
-    document.getElementById("stat-years").textContent =
-      yearList.length ? (yearList[0] + "–" + latestYear) : "—";
-    document.getElementById("stat-year-count").textContent = booksLatestYear;
-    document.getElementById("stat-year-label").textContent = "books reviewed in " + latestYear;
-    document.getElementById("stat-five").textContent = fiveStar.length;
-    renderInto("latest-grid", REVIEWS.slice(0, 4));
-    renderInto("favorites-grid", fiveStar.slice(0, 4));
-
-    var counts = {};
-    REVIEWS.forEach(function (r) {
-      if (r.date) counts[r.date.slice(0, 4)] = (counts[r.date.slice(0, 4)] || 0) + 1;
-    });
-    var max = Math.max.apply(null, Object.values(counts).concat([1]));
-    var bars = document.getElementById("year-bars");
-    if (bars) {
-      bars.innerHTML = Object.keys(counts).sort().map(function (y) {
-        return '<div class="yearbar"><span>' + y + '</span><div class="bar" style="width:' +
-          Math.max(4, Math.round(counts[y] / max * 100)) + '%"></div><span class="n">' +
-          counts[y] + "</span></div>";
-      }).join("");
-    }
+  if (document.getElementById("latest-grid")) {
+    const pool = REVIEWS.filter(r=>r.title!=="Yesteryear");
+    const latest = pool.slice(0,4);
+    renderInto("latest-grid", latest);
+    renderInto("favorites-grid", pool.filter(r=>r.rating===5 && !latest.includes(r)).slice(0,4));
   }
 
   /* ---------- Reviews page ---------- */
@@ -118,15 +148,20 @@
       var o = document.createElement("option");
       o.value = y; o.textContent = y; yearSel.appendChild(o);
     });
+    const genre=document.querySelector('#genre'), more=document.querySelector('#more');
+    [...new Set(REVIEWS.map(r=>r.genre || details(r).genre || 'Unclassified'))].sort().forEach(g=>genre.add(new Option(g,g)));
+    const params=new URLSearchParams(location.search);
+    let limit=Math.max(12,Math.min(REVIEWS.length,Number(params.get("count")) || 12));
     function apply() {
       var term = (q.value || "").toLowerCase().trim();
       var list = REVIEWS.filter(function (r) {
+        if (genre.value && (r.genre || details(r).genre || 'Unclassified')!==genre.value) return false;
         if (yearSel.value && (!r.date || r.date.slice(0, 4) !== yearSel.value)) return false;
         if (ratingSel.value === "5" && r.rating !== 5) return false;
         if (ratingSel.value === "4plus" && !(r.rating >= 4)) return false;
         if (ratingSel.value === "rated" && r.rating == null) return false;
         if (term) {
-          var hay = (r.title + " " + (r.author || "") + " " + (r.excerpt || "") + " " + (r.review || "") +
+          var hay = (r.title + " " + (r.author || "") + " " + (r.review || r.excerpt || "") +
             " " + (r.tags || []).join(" ")).toLowerCase();
           if (hay.indexOf(term) === -1) return false;
         }
@@ -140,17 +175,29 @@
         if (mode === "title") return a.title.localeCompare(b.title);
         return (b.date || "").localeCompare(a.date || "");
       });
-      renderInto("reviews-grid", list); document.dispatchEvent(new Event("shelfchange"));
-      note.textContent = "Showing " + list.length + " of " + REVIEWS.length + " reviews";
+      renderInto("reviews-grid", list.slice(0,limit));
+      document.dispatchEvent(new Event("shelfchange"));
+      more.hidden = list.length<=limit;
+      note.textContent = list.length ? "Showing "+Math.min(limit,list.length)+" of "+list.length+" reviews" : "No matching reviews";
+      const url=new URL(location.href);
+      for (const [key,value] of Object.entries({q:q.value,genre:genre.value,year:yearSel.value,rating:ratingSel.value,sort:sortSel.value==="newest"?"":sortSel.value,count:limit>12?limit:""}))
+        value ? url.searchParams.set(key,value) : url.searchParams.delete(key);
+      history.replaceState(history.state,"",url);
     }
-    [q, yearSel, ratingSel, sortSel].forEach(function (el) {
-      el.addEventListener("input", apply);
-      el.addEventListener("change", apply);
-    });
-    var params = new URLSearchParams(location.search);
-    if (params.get("rating")) ratingSel.value = params.get("rating");
-    if (params.get("year")) yearSel.value = params.get("year");
-    if (params.get("q")) q.value = params.get("q");
+    more.onclick=()=>{
+      const first=limit;
+      limit+=12; apply();
+      grid.children[first]?.querySelector('a')?.focus({preventScroll:true});
+    };
+    const up=document.querySelector('#up');
+    window.addEventListener('scroll',()=>{up.hidden=scrollY<650},{passive:true});
+    up.onclick=()=>{window.scrollTo(0,0);q.focus({preventScroll:true})};
+    for (const [key,field] of Object.entries({q,genre,year:yearSel,rating:ratingSel,sort:sortSel})) {
+      if(params.has(key)) field.value=params.get(key);
+      if(field.selectedIndex===-1)field.selectedIndex=0;
+    }
+    for (const field of [q,genre,yearSel,ratingSel,sortSel])
+      field.addEventListener(field===q?'input':'change',()=>{limit=12;apply()});
     apply();
   }
 
@@ -185,24 +232,21 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
   function coverHTML(r) {
-    if (r.cover) return '<div class="cover"><img loading="lazy" src="' + esc(r.cover) +
+    if (r.cover) return '<div class="cover"><img loading="lazy" src="' + esc(details(r).cover || r.cover) +
       '" alt="Cover of ' + esc(r.title) + '" onerror="this.remove()"></div>';
     return '<div class="cover"><div class="typo"><div class="orn">✦ ☾ ✦</div>' +
       '<div class="t">' + esc(r.title) + '</div>' +
       (r.author ? '<div class="a">' + esc(r.author) + "</div>" : "") + "</div></div>";
   }
   function starsHTML(rating) {
-    if (rating == null) return "";
-    var out = "";
-    for (var i = 1; i <= 5; i++) out += i <= Math.round(rating) ? "★" : '<span class="dim">★</span>';
-    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">' + out + ' <span class="rating-num">' + rating + "</span></div>";
+    return rating == null ? "" : '<div class="stars-row">★ ' + rating + ' / 5</div>';
   }
 
   /* ---------- Jessica's Pick (real five-star review) ---------- */
   var pickEl = document.getElementById("pick-card");
   if (pickEl) {
     var pick = REVIEWS.filter(function (r) {
-      return r.title === "What Kind of Paradise" && r.rating === 5;
+      return r.title === "Yesteryear" && r.rating === 5;
     })[0] || REVIEWS.filter(function (r) { return r.rating === 5; })[0];
     if (pick) {
       pickEl.innerHTML =
@@ -211,13 +255,13 @@
         '<div class="feature-body"><h3>' + esc(pick.title) + "</h3>" +
         (pick.author ? '<p class="author">by ' + esc(pick.author) + "</p>" : "") +
         starsHTML(pick.rating) +
-        (pick.excerpt ? '<p class="excerpt">“' + esc(pick.excerpt) + '”</p>' : "") +
-        '<p class="reading-note">from the five-star shelf</p>' +
+        (pick.excerpt ? '<p class="excerpt">' + esc(preview(pick)) + '</p>' : "") +
+        '<p class="reading-note"><a href="' + bookUrl(pick) + '">' + (pick.review ? "Read my review" : "View book") + ' →</a></p>' +
         "</div></div>";
     }
   }
 
-  /* ---------- Modal (Surprise Me + dedication) ---------- */
+  /* ---------- Surprise Me and dedication modal ---------- */
   var backdrop = document.getElementById("modal-backdrop");
   var modalBody = document.getElementById("modal-body");
   var lastFocus = null;
@@ -226,6 +270,7 @@
     lastFocus = document.activeElement;
     modalBody.innerHTML = html;
     backdrop.hidden = false;
+    modalBody.parentElement.scrollTop = 0;
     document.getElementById("modal-close").focus();
   }
   function closeModal() {
@@ -242,19 +287,21 @@
   }
 
   /* ---------- Surprise Me: random REAL five-star review ---------- */
+  var previousPick;
   function surprise() {
     var five = REVIEWS.filter(function (r) { return r.rating === 5; });
     if (!five.length) return;
-    var r = five[Math.floor(Math.random() * five.length)];
+    if (five.length>1) five=five.filter(r=>r!==previousPick);
+    var r = previousPick = five[Math.floor(Math.random() * five.length)];
     openModal(
-      '<span class="pick-label">the shelf has spoken ✦</span>' +
+      '<span class="pick-label">A five-star pick</span>' +
       '<div class="feature-inner"><div class="feature-cover">' + coverHTML(r) + "</div>" +
       '<div class="feature-body"><h2 id="modal-title">' + esc(r.title) + "</h2>" +
       (r.author ? '<p class="author">by ' + esc(r.author) + "</p>" : "") +
       starsHTML(r.rating) +
       "</div></div>" +
-      (r.excerpt ? '<p class="excerpt modal-excerpt">“' + esc(r.excerpt) + '”</p>' : "") +
-      '<p class="surprise-again"><button class="btn plum" id="surprise-again" type="button">✦ Another one</button></p>'
+      (r.excerpt ? '<p class="excerpt modal-excerpt">' + esc(r.review || r.excerpt) + '</p>' : "") +
+      '<p class="surprise-again"><a href="' + bookUrl(r) + '">View book page →</a> <button class="btn plum" id="surprise-again" type="button">✦ Another one</button></p>'
     );
     var again = document.getElementById("surprise-again");
     if (again) again.addEventListener("click", surprise);
@@ -310,13 +357,11 @@
     btnShelf.addEventListener("click", function () { setView(true); });
     var saved = null;
     try { saved = localStorage.getItem("tbj-view"); } catch (e) {}
-    if (saved !== "grid") setView(true);
+    if (saved === "shelf") setView(true);
   }
 })();
 
-/* Preview v2: reading-journal stats, computed from real archive data.
-   Ratings average covers rated reviews only (86 of 158 state no rating
-   and are excluded, never estimated). */
+/* Reading journal statistics */
 (function () {
   "use strict";
   var el = document.getElementById("journal-stats");
@@ -326,36 +371,21 @@
   var five = REVIEWS.filter(function (r) { return r.rating === 5; });
   var avg = rated.length
     ? (rated.reduce(function (a, r) { return a + r.rating; }, 0) / rated.length) : null;
-  var authorCounts = {};
-  REVIEWS.forEach(function (r) { if (r.author) authorCounts[r.author] = (authorCounts[r.author] || 0) + 1; });
-  var topAuthor = Object.keys(authorCounts).sort(function (a, b) {
-    return authorCounts[b] - authorCounts[a];
-  })[0];
+  var latest = REVIEWS.map(r=>r.date?.slice(0,4)).filter(Boolean).sort().pop();
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
   var cards = [
-    { num: REVIEWS.length, lbl: "reviews gathered in this archive", hand: "and counting…" },
-    { num: avg ? avg.toFixed(2) + " ★" : "—",
-      lbl: "average across the " + rated.length + " reviews that state a rating", hand: "honest, not inflated" },
-    { num: five.length, lbl: "five-star favorites on the shelf", hand: "the rare ones ✦" }
+    {num: REVIEWS.length, lbl:"reviews"},
+    {num: five.length, lbl:"five-star reviews"}
   ];
-  if (topAuthor && authorCounts[topAuthor] > 1) {
-    cards.push({ num: authorCounts[topAuthor] + "×",
-      lbl: "reviews of " + topAuthor + " — the most-reviewed author here", hand: "a shelf of her own" });
-  }
+  if (avg != null) cards.push({num:avg.toFixed(2)+" ★",lbl:"average across "+rated.length+" rated reviews"});
+  if (latest) cards.push({num:REVIEWS.filter(r=>r.date?.startsWith(latest)).length,lbl:"reviews in "+latest});
+  var authorCounts={}; REVIEWS.forEach(function(r){if(r.author)authorCounts[r.author]=(authorCounts[r.author]||0)+1;});
+  var topAuthor=Object.entries(authorCounts).sort(function(a,b){return b[1]-a[1];})[0];
+  if(topAuthor)cards.push({num:topAuthor[1],lbl:"reviews of "+topAuthor[0]+", most-reviewed author"});
   el.innerHTML = cards.map(function (c) {
     return '<div class="journal-stat"><div class="num">' + esc(c.num) + '</div>' +
-      '<div class="lbl">' + esc(c.lbl) + '</div><div class="hand">' + esc(c.hand) + "</div></div>";
+      '<div class="lbl">' + esc(c.lbl) + "</div></div>";
   }).join("");
-  var bars = document.getElementById("rating-bars");
-  if (bars && rated.length) {
-    var dist = {};
-    rated.forEach(function (r) { dist[r.rating] = (dist[r.rating] || 0) + 1; });
-    var max = Math.max.apply(null, Object.values(dist));
-    bars.innerHTML = Object.keys(dist).sort(function (a, b) { return b - a; }).map(function (k) {
-      return '<div class="ratingbar"><span>' + k + ' ★</span><div class="bar" style="width:' +
-        Math.max(4, Math.round(dist[k] / max * 100)) + '%"></div><span class="n">' + dist[k] + "</span></div>";
-    }).join("");
-  }
 })();
 
 /* Mobile hamburger menu */

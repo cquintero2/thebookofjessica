@@ -170,10 +170,111 @@ dialog.dim-page{--ink:#eee3d8;--paper:#2b2332;--plum:#e9c882;--muted:#cebed1;--l
 dialog article{padding:clamp(22px,5vw,52px)}
 dialog h2{font-size:clamp(24px,4vw,34px);line-height:1.2;text-wrap:balance}
 dialog .by{color:var(--muted);font-size:15px}
-dialog p{font:20px/1.75 Georgia,serif;overflow-wrap:anywhere;text-wrap:pretty;white-space:pre-wrap}
+dialog p{font:20px/1.75 Georgia,serif;overflow-wrap:anywhere;text-wrap:pretty}
 dialog .close{color:var(--ink);width:44px;height:44px}
 .reader-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .reader-tools{margin:20px 0;justify-content:space-between;padding:10px 0;border-block:1px solid var(--line);font-size:14px;color:var(--muted)}
 .reader-tools button{cursor:pointer;background:transparent;border:0;color:var(--plum);font:600 14px var(--sans);padding:6px 0}
 @media(max-width:480px){.card .excerpt{font-size:16px}.turn button{font-size:14px}}
 @keyframes lamplight{from{opacity:.74}to{opacity:.86}}
+
+/* Keep the review below the thumbnail on phones. */
+@media (max-width: 640px) {
+  .grid, .grid.shelf { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .grid .card { display: block; }
+  .grid .card .cover { float: left; width: 72px; margin: 12px 14px 8px 12px; border-radius: 4px; }
+  .grid .card .body { display: block; padding: 12px; overflow-wrap: anywhere; }
+  .grid .card .author { margin: 4px 0; line-height: 1.4; }
+  .grid .card :is(.excerpt, .ink, .tags, .meta) { clear: both; }
+  .grid .card .excerpt { font-size: 16px; line-height: 1.5; padding-top: 4px; }
+  .grid .card .excerpt:empty { display: none; }
+  .grid .card .meta { margin-top: 8px; padding-top: 6px; gap: 4px; }
+  .grid .card .meta span:empty { display: none; }
+  .grid .cover .typo { padding: 4px; }
+  .grid .cover .typo .t { font-size: 12px; }
+  .grid .cover .typo :is(.a, .orn) { display: none; }
+}
+
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.reader { max-width: 760px; padding-block: 24px 40px; }
+#book-review {
+  margin-top: 14px; padding: clamp(16px, 4vw, 32px);
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow-wrap: anywhere;
+}
+#book-review.dim-page { --paper: #2b2332; --ink: #fff1dc; --line: #735d78; }
+#book-review .cover { float: left; width: clamp(76px, 22vw, 136px); margin: 0 18px 14px 0; border-radius: 6px; }
+#book-review h1 { font: 700 clamp(23px, 5vw, 36px)/1.18 var(--serif); margin: 6px 0; color: inherit; }
+#book-review .tone { background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 24px; padding: 8px 14px; cursor: pointer; }
+#book-review .review-text { clear: both; padding-top: 12px; font: 18px/1.6 Georgia, serif; white-space: pre-line; }
+#book-review nav { display: flex; justify-content: space-between; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
+#book-review.dim-page :is(a, .eyebrow) { color: #ffdb92; }
+
+/* Journal entries and reading list */
+.spotlight .reading-now { display:flex; align-items:center; gap:18px; padding:20px; }
+.reading-now small { color:var(--muted); }
+.reading-now h2 { margin:2px 0; font:700 24px var(--serif); }
+.reading-now img,.cover { object-fit:contain; box-shadow:0 0 0 1px #37233424,2px 4px 8px #39263821; }
+.cover img { object-fit:contain; background:var(--paper); }
+.cover .typo { padding:8%; overflow-wrap:anywhere; }
+.cover .typo .t { font-size:clamp(14px,1.6vw,21px); }
+.cover:has(.typo) { outline:1px solid #e8bf77; outline-offset:-5px; }
+.half { color:transparent; background:linear-gradient(to right,#ad7210 50%,#d6cbb8 50%); background-clip:text; }
+.unrated { color:var(--muted); }
+.grid:not(.shelf) .card { border:0; border-radius:0; box-shadow:none; background:transparent; border-bottom:1px solid var(--line); }
+.grid:not(.shelf) .card .body { padding-inline:0; }
+.grid:not(.shelf) .card .cover { border-radius:3px; }
+.grid:not(.shelf) .card .excerpt,#favorites-grid .card .excerpt,.feature-body .excerpt {
+ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; flex:none;
+}
+.card-actions,.stores,.related { display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; }
+.card-actions { justify-content:space-between; margin-top:auto; font-size:15px; }
+.card-actions a,.reading-note a,.stores a,.related a { font-weight:600; text-underline-offset:4px; }
+#book-review button { padding:9px 10px; font:600 14px var(--sans); border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; cursor:pointer; }
+#book-review [aria-pressed=true]{ background:var(--ink);color:var(--paper); }
+#book-review button { margin:3px 6px 3px 0; }
+#book-review h2 { clear:both; font:600 19px var(--serif); color:inherit; padding-top:12px; margin-bottom:0; }
+#book-review .review-text { margin-top:0; }
+.related { align-items:flex-start; flex-direction:column; margin-top:15px; }
+.related a,.stores a { padding-block:6px; }
+.stores { font-size:15px; }
+#reviews-grid.shelf { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:24px 18px; background:none; padding:16px 0; }
+#reviews-grid.shelf .card .cover { width:100%; float:none; margin:0; }
+#reviews-grid.shelf .card .body { border:0; box-shadow:none; padding:10px 0; }
+#reviews-grid.shelf .card .card-actions a { display:none; }
+#reviews-grid.shelf .card h3 { font-size:16px; }
+#more:not([hidden]) { display:block; margin:24px auto; }
+#more[hidden],#up[hidden],#request [hidden] { display:none; }
+#up { position:fixed; right:14px; bottom:18px; z-index:10; background:var(--ink); color:var(--paper); border-radius:50%; border:none; font-size:22px; width:46px; height:46px; cursor:pointer; }
+#request { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+#request :is(input,textarea,select) { display:block; width:100%; margin-top:5px; padding:10px; background:var(--paper); color:var(--ink); border:1px solid var(--line); font:16px var(--sans); border-radius:5px; }
+#request :is(h2,p,button,textarea),#request label:last-of-type { grid-column:1/-1; }
+#request button { justify-self:start; }
+@media(min-width:1000px){.filters{grid-template-columns:1.6fr 1.2fr .9fr 1fr 1fr}}
+@media(max-width:999px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters>div:first-child{grid-column:1/-1}}
+@media(max-width:640px){
+ .spotlight .reading-now {justify-content:flex-start; border-top:1px solid var(--line); padding:16px 0 0; margin-top:18px;}
+ .grid:not(.shelf) .card .cover {margin-left:2px;}
+ .grid:not(.shelf) .card .body {padding-bottom:18px;}
+ .grid .card .excerpt {margin-bottom:8px;}
+ #reviews-grid.shelf {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #request {grid-template-columns:minmax(0,1fr)}
+ .filters {padding:12px;gap:10px}
+ .filters select {padding-inline:5px}
+ .card .meta {font-size:13px}
+}
+#book-review .book-byline { display:flow-root; margin:8px 0 14px; font-size:15px; }
+#book-review .tone { clear:both; }
+
+#book-review .review-text, .modal .modal-excerpt {white-space:pre-wrap;overflow-wrap:anywhere}
+.modal {max-height:88dvh;overflow-y:auto;overflow-wrap:anywhere}
+.modal .feature-body {min-width:0}
+.card .stars-row,.feature-body .stars-row {letter-spacing:0;color:#875315}
+.card .cover .typo {overflow-wrap:anywhere}
+.review-dialog { overflow-y:auto; overflow-wrap:anywhere; background:var(--paper); color:var(--ink); }
+.review-dialog p { white-space:pre-wrap; font-size:18px; line-height:1.6; }
+.review-dialog a,.review-dialog h2 {color:inherit}
+.review-dialog .tone,.card .quick-read {background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px;padding:9px 10px;font:600 14px var(--sans);cursor:pointer}
+.review-dialog .tone {margin-top:12px}
+.review-dialog .close {float:right}

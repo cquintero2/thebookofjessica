@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The Book of Jessica — a decade of honest book reviews by Jessica M. Cavazos, reader, reviewer, and author-in-the-making.">
+<meta name="description" content="Explore Jessica M. Cavazos’s reading journal, book reviews, and five-star favorites.">
 <title>Contact &amp; Review Requests · The Book of Jessica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,34 +28,28 @@
 <section class="page-hero">
   <div class="stars"></div>
   <div class="wrap">
-    <p class="eyebrow">Contact · Review requests</p>
-    <h1>Send me your story ☾</h1>
-    <p>Authors, publishers, and publicists: I accept advance reader copies (ARCs) and finished books for honest review. Here's everything you need to know.</p>
+    <p class="eyebrow">Authors and publishers</p>
+    <h1>Review requests</h1>
+    <p>Open to advance reader copies and finished books.</p>
   </div>
 </section>
 
 <main class="prose">
-  <div class="two-col">
-    <div class="panel">
-      <h3>✦ What I love to read</h3>
-      <!-- TODO: Jessica to personalize genre preferences -->
-      <p>I'm an omnivorous reader — literary fiction, poetry, romance, mystery, memoir, and the occasional book that defies shelving altogether. If it's written with heart, I'm interested. When in doubt, pitch me.</p>
-    </div>
-    <div class="panel">
-      <h3>☾ Formats I accept</h3>
-      <!-- TODO: Jessica to confirm formats -->
-      <p>Physical ARCs and finished copies are my favorite (there's nothing like holding the real thing), and I also accept e-ARCs. Please include your publication date and any review-by date in your request.</p>
-    </div>
-  </div>
-
-  <h2>What to include in your request</h2>
-  <ul class="check">
-    <li>Book title, author, genre, and a short blurb</li>
-    <li>Publication date and the format you're offering (physical ARC, e-ARC, finished copy)</li>
-    <li>Any timeline you'd like the review by</li>
-    <li>Links to your author site or publisher page, if you have them</li>
-  </ul>
-
+  <form id="request" action="mailto:TheBookofJessica@gmail.com" method="post">
+    <h2>Tell me about the book</h2>
+    <label>Your name<input required name="Name" autocomplete="name"></label>
+    <label>Email<input required name="Email" type="email" autocomplete="email"></label>
+    <label>Book title<input required name="Title"></label>
+    <label>Author<input required name="Author"></label>
+    <label>Genre<input required name="Genre"></label>
+    <label>Format<select name="Format"><option>Print ARC</option><option>Digital ARC</option><option>Finished book</option></select></label>
+    <label>Publication date<input type="date" name="Publication"></label>
+    <label>Requested review date<input type="date" name="Deadline"></label>
+    <label>Short description and relevant links<textarea name="Description" rows="4" required maxlength="900"></textarea></label>
+    <p>Check the draft in your email app and send it to Jessica. You can also email <a href="mailto:TheBookofJessica@gmail.com">TheBookofJessica@gmail.com</a> directly.</p>
+    <button class="btn plum">Open email draft</button>
+    <textarea id="draft" hidden readonly rows="7" aria-label="Copy your request if email does not open"></textarea>
+  </form>
   <h2>My review policy</h2>
   <ul class="check">
     <li><strong>Honest, always.</strong> Accepting a copy never guarantees a positive review — it guarantees a fair, thoughtful one, in the same voice as every review on this site.</li>
@@ -63,13 +57,6 @@
     <li><strong>Shared widely.</strong> Reviews are posted here and shared with my reading community, where I've been reviewing for over a decade.</li>
     <li><strong>No spoilers without warning.</strong> I review the feeling of a book, not its ending.</li>
   </ul>
-
-  <div class="callout">
-    <h3>Ready when you are</h3>
-    <p><a class="btn gold" href="mailto:TheBookofJessica@gmail.com?subject=Review%20request%20for%20The%20Book%20of%20Jessica">Email a review request</a></p>
-    <p class="muted">Or write to <a href="mailto:TheBookofJessica@gmail.com">TheBookofJessica@gmail.com</a></p>
-    <p style="color:var(--muted);font-size:.92rem">You can also find me on <a href="https://www.goodreads.com/user/show/4222022-jessica-m-cavazos" target="_blank" rel="noopener">Goodreads</a> or <a href="https://www.facebook.com/thebookofjessica" target="_blank" rel="noopener">Facebook</a>.</p>
-  </div>
 
   <h2>Just want to talk books?</h2>
   <p>Reader mail is my favorite mail. Tell me what you're reading, what made you cry, what I absolutely must pick up next — on <a href="https://www.goodreads.com/user/show/4222022-jessica-m-cavazos" target="_blank" rel="noopener">Goodreads</a> or <a href="https://www.facebook.com/thebookofjessica" target="_blank" rel="noopener">Facebook</a>. Book club invitations also warmly received. 📚</p>
@@ -89,6 +76,7 @@
   </div>
 </footer>
 <script src="data/reviews.js"></script>
+<script src="data/details.js"></script>
 <script src="assets/app.js"></script>
 <script>
   var page = document.body.getAttribute("data-page");

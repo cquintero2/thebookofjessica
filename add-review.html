@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/journal.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 <style>
   .addform{display:grid;gap:16px;max-width:680px;margin:0 auto}
@@ -27,6 +28,7 @@
     <nav class="main" id="main-nav">
       <a href="index.html">Home</a>
       <a href="reviews.html">Reviews</a>
+      <a href="reviews.html?rating=5">Five-Star Shelf</a>
       <a href="about.html">About Me</a>
       <a href="contact.html" class="cta">Review Requests</a>
     </nav>
@@ -46,18 +48,16 @@
     <div><label for="f-author">Author</label><input id="f-author" placeholder="Matt Haig"></div>
     <div class="row">
       <div><label for="f-rating">Your rating</label>
-        <select id="f-rating">
-          <option value="">No rating</option><option>5</option><option>4.5</option><option>4</option>
-          <option>3.5</option><option>3</option><option>2.5</option><option>2</option><option>1.5</option><option>1</option>
-        </select></div>
+        <select id="f-rating"><option value="">No rating</option><option>5</option><option>4.75</option><option>4.5</option><option>4.25</option><option>4</option><option>3.75</option><option>3.5</option><option>3.25</option><option>3</option><option>2.75</option><option>2.5</option><option>2.25</option><option>2</option><option>1.75</option><option>1.5</option><option>1.25</option><option>1</option><option>0.75</option><option>0.5</option><option>0.25</option></select></div>
       <div><label for="f-date">Date finished</label><input id="f-date" type="date"></div>
     </div>
     <div class="row">
       <div><label for="f-num">Book # of the year</label><input id="f-num" type="number" min="1" placeholder="80"></div>
       <div><label for="f-tags">Tags (comma separated)</label><input id="f-tags" placeholder="poetry, five-star favorite"></div>
     </div>
-    <div><label for="f-excerpt">Your take (a sentence or three)</label>
-      <textarea id="f-excerpt" rows="4" placeholder="What did you love? What will stay with you?"></textarea></div>
+    <label>Genre<select id="f-genre"><option value="">Choose a genre</option></select></label>
+    <div><label for="f-excerpt">Full review</label>
+      <textarea id="f-excerpt" rows="10" required></textarea></div>
     <div><label for="f-cover">Cover image URL (optional — leave blank and we'll try to find one)</label>
       <input id="f-cover" type="url" placeholder="https://…"></div>
     <button class="btn plum" type="submit">Create updated site files ↓</button>
@@ -79,7 +79,22 @@
     <p>Don't feel like uploading files? Just tell Carlos (or Muse) the title, rating, and a line about the book, and it can be added for you. This page is here for whenever you want to do it yourself.</p>
   </div>
 </main>
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">The Book of Jessica <span class="star">✦</span></a>
+      <p class="small">Honest reviews from a lifelong reader — gathered from over a decade of posts, one book at a time.</p>
+      <p class="small"><a href="https://www.goodreads.com/user/show/4222022-jessica-m-cavazos" target="_blank" rel="noopener">Goodreads</a> · <a href="https://www.facebook.com/thebookofjessica" target="_blank" rel="noopener">Facebook</a> · <a href="contact.html">Request a review</a></p>
+    </div>
+    <div class="motifs" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><ellipse cx="24" cy="26" rx="13" ry="17"/><ellipse cx="24" cy="31" rx="7.5" ry="11"/><circle cx="19.5" cy="17" r="1.4"/><circle cx="28.5" cy="17" r="1.4"/><path d="M21 21h6l-3 3.5z"/><path d="M11 26c-4 2-5 6-4 9M37 26c4 2 5 6 4 9"/></svg>
+      <svg viewBox="0 0 48 48"><path d="M8 34a16 12 0 0 1 32 0z"/><path d="M16 34a8 7 0 0 1 16 0M24 22v12"/><circle cx="43" cy="30" r="3.4"/><path d="M13 38l-3 4M33 38l3 4"/></svg>
+      <svg viewBox="0 0 48 48"><path d="M32 6a18 18 0 1 0 10 30A20 20 0 0 1 32 6z"/><path d="M38 8l1.2 3L42 12l-2.8 1L38 16l-1.2-3L34 12l2.8-1z"/></svg>
+    </div>
+  </div>
+</footer>
 <script src="data/reviews.js"></script>
+<script src="data/details.js"></script>
 <script>
 (function(){
   "use strict";
@@ -145,6 +160,9 @@
     }catch(e){}
     return null;
   }
+  Array.from(new Set(Object.values(window.BOOK_DETAILS).map(r=>r.genre).filter(Boolean))).sort().forEach(g=>{
+    document.getElementById("f-genre").add(new Option(g,g));
+  });
   document.getElementById("addform").addEventListener("submit",async function(ev){
     ev.preventDefault();
     var v=function(id){return document.getElementById(id).value.trim();};
@@ -153,10 +171,11 @@
       rating:v("f-rating")?parseFloat(v("f-rating")):null,
       date:v("f-date")||null,
       book_number:v("f-num")?parseInt(v("f-num"),10):null,
-      excerpt:v("f-excerpt"),review:v("f-excerpt"),
+      review:document.getElementById("f-excerpt").value, excerpt:v("f-excerpt").slice(0,240),
       tags:v("f-tags")?v("f-tags").split(",").map(function(t){return t.trim();}).filter(Boolean):[],
       cover:v("f-cover")||null, sources:[]
     };
+    if(v("f-genre")) entry.genre=v("f-genre");
     var note="";
     if(!entry.cover){
       entry.cover=await findCover(entry.title,entry.author);
@@ -165,6 +184,7 @@
     }
     var reviews=(window.REVIEWS||[]).slice();
     reviews.unshift(entry);
+    reviews.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
     download("reviews.json",JSON.stringify(reviews,null,1));
     setTimeout(function(){download("reviews.js","window.REVIEWS = "+JSON.stringify(reviews,null,1)+";\n");},400);
     document.getElementById("cover-note").textContent=note;
