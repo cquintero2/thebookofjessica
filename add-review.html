@@ -153,7 +153,7 @@
       rating:v("f-rating")?parseFloat(v("f-rating")):null,
       date:v("f-date")||null,
       book_number:v("f-num")?parseInt(v("f-num"),10):null,
-      excerpt:v("f-excerpt"),
+      excerpt:v("f-excerpt"),review:v("f-excerpt"),
       tags:v("f-tags")?v("f-tags").split(",").map(function(t){return t.trim();}).filter(Boolean):[],
       cover:v("f-cover")||null, sources:[]
     };

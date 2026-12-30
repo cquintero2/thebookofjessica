@@ -15,7 +15,7 @@
     for (var i = 1; i <= 5; i++) {
       out += i <= full ? "★" : '<span class="dim">★</span>';
     }
-    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">' + out + "</div>";
+    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">' + out + ' <span class="rating-num">' + rating + "</span></div>";
   }
   function fmtDate(d) {
     if (!d) return "";
@@ -126,7 +126,7 @@
         if (ratingSel.value === "4plus" && !(r.rating >= 4)) return false;
         if (ratingSel.value === "rated" && r.rating == null) return false;
         if (term) {
-          var hay = (r.title + " " + (r.author || "") + " " + (r.excerpt || "") +
+          var hay = (r.title + " " + (r.author || "") + " " + (r.excerpt || "") + " " + (r.review || "") +
             " " + (r.tags || []).join(" ")).toLowerCase();
           if (hay.indexOf(term) === -1) return false;
         }
@@ -195,7 +195,7 @@
     if (rating == null) return "";
     var out = "";
     for (var i = 1; i <= 5; i++) out += i <= Math.round(rating) ? "★" : '<span class="dim">★</span>';
-    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">' + out + "</div>";
+    return '<div class="stars-row" aria-label="' + rating + ' out of 5 stars">' + out + ' <span class="rating-num">' + rating + "</span></div>";
   }
 
   /* ---------- Jessica's Pick (real five-star review) ---------- */
@@ -315,7 +315,7 @@
 })();
 
 /* Preview v2: reading-journal stats, computed from real archive data.
-   Ratings average covers rated reviews only (58 of 125 state no rating
+   Ratings average covers rated reviews only (86 of 158 state no rating
    and are excluded, never estimated). */
 (function () {
   "use strict";

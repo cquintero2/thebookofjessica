@@ -15,8 +15,8 @@ function review(r,origin){
  dialog.innerHTML='<article><button aria-label="Close review" class="close">×</button><div class="pick-label">From Jessica’s journal</div><h2 id="book-title"></h2><div class="by"></div><p></p><div class="links"></div></article>';
  dialog.querySelector('button').onclick=()=>dialog.close();
  $('#book-title').textContent=r.title;
- dialog.querySelector('.by').textContent=[r.author,r.date,r.rating&&'★'.repeat(Math.round(r.rating))].filter(Boolean).join('  ·  ');
- dialog.querySelector('p').textContent=r.excerpt||'';
+ dialog.querySelector('.by').textContent=[r.author,r.date,r.rating!=null&&r.rating+' ★'].filter(Boolean).join('  ·  ');
+ dialog.querySelector('p').textContent=r.review||r.excerpt||'';
  for(let s of r.sources||[])if(['goodreads','facebook'].includes(s.platform)){
  let a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent='View on '+(s.platform==='goodreads'?'Goodreads':'Facebook')+' ↗';dialog.querySelector('.links').append(a)}
 
